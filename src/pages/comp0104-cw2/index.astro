@@ -57,14 +57,18 @@ const totalSeconds = Math.round(data.meta.reduce((s, m) => s + m.total_seconds, 
 ---
 
 <MainGridLayout title="COMP0104 CW2" description="Project overview, feasibility pilot and role draw for the COMP0104 CW2 group project" headings={headings}>
-<div id="cw2-root" class="cw2" data-lang="zh">
+<div id="cw2-root" class="cw2" data-lang="en">
 
   <!-- ================= HERO ================= -->
   <section class="cw2-stage cw2-hero" aria-labelledby="cw2-top">
     <div class="cw2-topline">
+      <a class="cw2-dl" href="/comp0104-cw2/COMP0104_CW2.md" download="COMP0104_CW2.md">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><L zh="下载项目文档" en="Download project document" /></span><small>.md</small>
+      </a>
       <div class="cw2-lang" role="group" aria-label="Language">
-        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
       </div>
     </div>
 
@@ -512,6 +516,12 @@ html.dark .cw2-stage {
 .cw2-course-sub { display: block; color: var(--s-3); }
 .cw2-lang { display: inline-flex; flex: none; padding: 3px; border-radius: 999px; background: var(--w-1); border: 1px solid var(--s-line); }
 .cw2-lang button { font-size: .8rem; padding: .25rem .8rem; border-radius: 999px; color: var(--s-2); transition: background .2s, color .2s; }
+.cw2-dl { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .9rem; border-radius: 999px; font-size: .8rem; color: var(--s-2); background: var(--w-1); border: 1px solid var(--s-line); transition: color .2s, border-color .2s, background .2s; }
+.cw2-dl small { font: 500 .72rem var(--mono); color: var(--s-3); }
+.cw2-dl:hover { color: var(--primary); border-color: var(--primary); }
+.cw2-dl:hover svg { transform: translateY(1px); }
+.cw2-dl svg { transition: transform .2s; }
+.cw2-dl:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .cw2-lang button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
 
 .cw2-title { margin: 2.4rem 0 1.1rem; font-weight: 800; letter-spacing: -.035em; line-height: .98; font-size: clamp(2.9rem, 8.4vw, 5.6rem); color: var(--s-1); }
@@ -883,7 +893,7 @@ main:has(#cw2-root) { grid-column: 1 / -1; overflow: clip; }
   /* ---------- language ---------- */
   function setLang(l) {
     root.dataset.lang = l;
-    try { localStorage.setItem('cw2-lang', l); } catch (e) {}
+    try { localStorage.setItem('cw2-lang-v2', l); } catch (e) {}
     $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
     $$('option[data-zh]').forEach(o => { o.textContent = o.dataset[l]; });
     renderLegends();
@@ -1383,8 +1393,8 @@ main:has(#cw2-root) { grid-column: 1 / -1; overflow: clip; }
   }));
 
   /* ---------- init ---------- */
-  let initial = 'zh';
-  try { initial = localStorage.getItem('cw2-lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'); } catch (e) {}
+  let initial = 'en';
+  try { initial = localStorage.getItem('cw2-lang-v2') || 'en'; } catch (e) {}
   if (!reduced) $('.cw2-hero').classList.add('pre');
   setLang(initial);
   buildHero(); hero.built = true;

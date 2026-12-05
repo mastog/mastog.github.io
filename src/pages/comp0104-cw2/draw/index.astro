@@ -33,14 +33,14 @@ const headings = [
 ---
 
 <MainGridLayout title="COMP0104 CW2 · Role assignment" description="First-come, first-served role assignment for the COMP0104 CW2 project" headings={headings}>
-<div id="dr-root" class="dr" data-lang="zh" data-state="loading">
+<div id="dr-root" class="dr" data-lang="en" data-state="loading">
 
   <section class="dr-stage dr-hero" aria-labelledby="dr-top">
     <div class="dr-topline">
       <a class="dr-back" href="/comp0104-cw2/"><L zh="研究项目文档" en="Research project document" /></a>
       <div class="dr-lang" role="group" aria-label="Language">
-        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
       </div>
     </div>
 
@@ -257,7 +257,7 @@ html.dark .dr {
 
   /* ---------- language ---------- */
   function setLang(l) {
-    root.dataset.lang = l; store.set('cw2-lang', l);
+    root.dataset.lang = l; store.set('cw2-lang-v2', l);
     $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
     render(false); setStatus();
   }
@@ -441,7 +441,7 @@ html.dark .dr {
   nameIn.addEventListener('input', () => render(false));
 
   /* ---------- init ---------- */
-  let initial = store.get('cw2-lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en');
+  let initial = store.get('cw2-lang-v2') || 'en';
   nameIn.value = store.get('cw2-name') || '';
   setLang(initial);
   if (!window.crypto?.subtle) { root.dataset.state = 'error'; setStatus(T('当前环境不支持 SHA-256（需 https）', 'SHA-256 unavailable (https required)')); return; }
