@@ -1,0 +1,1397 @@
+---
+import MainGridLayout from '@layouts/MainGridLayout.astro'
+import L from '@components/cw2/L.astro'
+import data from '../../data/cw2-pilot.json'
+
+const headings = [
+  { depth: 1, slug: 'cw2-top', text: 'Test–Production Creation Order' },
+  { depth: 1, slug: 'cw2-about', text: 'Study' },
+  { depth: 2, slug: 'cw2-order', text: 'Ordering rules' },
+  { depth: 2, slug: 'cw2-method', text: 'Method' },
+  { depth: 1, slug: 'cw2-pilot', text: 'Feasibility pilot' },
+  { depth: 2, slug: 'cw2-decisions', text: 'Definition issues' },
+]
+
+const steps = [
+  { zh: '抽取', en: 'Extract',
+    dZh: '以 PyDriller 遍历默认分支全部提交，记录 .java 文件的新增与重命名事件。',
+    dEn: 'Traverse all default-branch commits with PyDriller; record .java addition and rename events.',
+    ex: 'ADD    src/java/x/Foo.java\nRENAME src/java/x/Foo.java → src/main/java/x/Foo.java' },
+  { zh: '文件谱系', en: 'File lineage',
+    dZh: '沿重命名记录链接同一文件的全部历史路径，构成谱系。',
+    dEn: 'Chain rename records so that all historical paths of a file form one lineage.',
+    ex: 'Foo  =  { src/java/x/Foo.java, src/main/java/x/Foo.java }' },
+  { zh: '创建提交', en: 'Creation commit',
+    dZh: '谱系中拓扑序最早的 ADD 提交，定义为该类进入历史的时点。',
+    dEn: 'The topologically earliest ADD in the lineage defines entry into the history.',
+    ex: 'created(Foo)      = P\ncreated(FooTest)  = T' },
+  { zh: '配对', en: 'Pair',
+    dZh: '按命名约定链接生产类与测试类。分析单位为配对。',
+    dEn: 'Link production and test classes by naming convention. Unit of analysis: the pair.',
+    ex: 'src/main/java/x/Foo.java  ↔  src/test/java/x/FooTest.java' },
+  { zh: '先后判定', en: 'Ordering',
+    dZh: '依据提交图祖先关系判定 before / same / after / unordered；不使用时间戳。',
+    dEn: 'Classify as before / same / after / unordered by commit-graph ancestry; timestamps not used.',
+    ex: '$ git merge-base --is-ancestor T P   # 0 → before' },
+  { zh: '标签与分期', en: 'Labelling and binning',
+    dZh: '为每个提交标注工作流标签（SVN 导入、直接提交、PR squash、PR merge）；按三年分期；排除批量导入及截止前 12 个月。',
+    dEn: 'Assign each commit a workflow label (SVN import, direct, PR squash, PR merge); bin into three-year periods; exclude bulk imports and the final 12 months.',
+    ex: 'P: 2024 · pr_squash · 21 .java files' },
+  { zh: '建模', en: 'Model',
+    dZh: '估计 same 的年份趋势；加入提交大小与 squash 变量后，以年份系数的衰减检验 H2。',
+    dEn: 'Estimate the year trend in same; test H2 by the attenuation of the year coefficient after adding commit size and squash.',
+    ex: 'is_same ~ year + project\nis_same ~ year + project + log(size) + is_squash' },
+]
+
+const projects = [
+  { name: 'commons-collections', n: 367 },
+  { name: 'commons-io', n: 278 },
+  { name: 'commons-lang', n: 267 },
+  { name: 'commons-cli', n: 36, pilot: true },
+  { name: 'commons-csv', n: 12, pilot: true },
+]
+const maxClasses = Math.max(...projects.map(p => p.n))
+
+const totalCommits = data.meta.reduce((s, m) => s + m.n_commits, 0)
+const totalSeconds = Math.round(data.meta.reduce((s, m) => s + m.total_seconds, 0))
+---
+
+<MainGridLayout title="COMP0104 CW2" description="Project overview, feasibility pilot and role draw for the COMP0104 CW2 group project" headings={headings}>
+<div id="cw2-root" class="cw2" data-lang="zh">
+
+  <!-- ================= HERO ================= -->
+  <section class="cw2-stage cw2-hero" aria-labelledby="cw2-top">
+    <div class="cw2-topline">
+      <div class="cw2-lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <h1 id="cw2-top" class="cw2-title" aria-label="Test–Production Creation Order over Two Decades of Apache Commons">
+      <span class="t-line t-pair" aria-hidden="true"><span class="t-a sc">Test</span><span class="t-link"><i></i></span><span class="t-b sc">Production</span></span>
+      <span class="t-line sc" aria-hidden="true">Creation Order</span>
+      <span class="t-line t-tail sc" aria-hidden="true">over Two Decades of Apache Commons</span>
+    </h1>
+    <p class="cw2-hero-lead">
+      <L zh="研究对象：Apache Commons 项目中测试类与生产类进入 Git 历史的先后顺序，及该顺序在 2002–2026 年间的变化与成因。"
+         en="Subject: the order in which test and production classes enter the Git history of Apache Commons projects, and the change in that order over 2002–2026 and its causes." />
+    </p>
+
+    <figure class="hero-fig">
+      <div class="hero-scroll">
+        <svg class="hero-svg" role="img" aria-labelledby="cw2-hero-cap"></svg>
+      </div>
+      <figcaption id="cw2-hero-cap">
+        <span class="hero-cap-text"><L zh={`图 0　commons-cli 与 commons-csv 的全部 ${totalCommits.toLocaleString('en')} 个提交，按月汇总。柱：月提交数，按工作流标签分色。点：截止日仍存在的生产类，置于其创建提交所在月份，按配对测试的先后类别分色。`}
+          en={`Figure 0. All ${totalCommits.toLocaleString('en')} commits of commons-cli and commons-csv, aggregated by month. Bars: monthly commits, coloured by workflow label. Dots: production classes present at the cut-off, placed at the month of their creation commit, coloured by the order category of the paired test.`} /></span>
+        <ul class="hero-legend" data-legend="hero"></ul>
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="card-base cw2-card cw2-chapter" aria-labelledby="cw2-about">
+    <h2 id="cw2-about" class="cw2-h2 slice"><L zh="研究概述" en="Study overview" /></h2>
+    <div class="ch-main">
+    <p class="cw2-lede scrub"><L zh="本研究以仓库挖掘方法分析五个 Apache Commons 项目的完整 Git 历史，测量测试类与其对应生产类进入仓库的先后顺序，并检验该顺序是否随时间发生系统性变化。"
+        en="This study applies repository mining to the complete Git history of five Apache Commons projects. It measures the order in which test classes and their production classes enter the repository, and tests whether that order changes systematically over time." /></p>
+    <div class="cw2-prose">
+      <p><L html zh="既有研究（如 Borle et al. 2018）以<strong class='hl'>“测试文件是否先于生产文件创建”</strong>作为测试驱动开发（TDD）的指标。Git 仅记录快照，不记录编辑顺序、测试运行与重构过程。若该指标随提交方式系统性漂移，则跨时期、跨项目的比较不成立。"
+        en="Prior work (e.g. Borle et al. 2018) uses <strong class='hl'>“test file created before production file”</strong> as an indicator of test-driven development (TDD). Git records snapshots only, not edit order, test runs or refactoring. If the indicator drifts systematically with commit practice, comparisons across periods and projects are invalid." /></p>
+      <p><L zh="本研究不判断任何项目是否采用 TDD。研究对象限定为可观测量“进入历史的顺序”本身，包括其变化及变化来源。"
+        en="The study makes no claim about TDD adoption. Its object is restricted to the observable quantity, order of entry into the history: its change and the source of that change." /></p>
+    </div>
+
+    <div class="cw2-rqs">
+      <div class="rq">
+        <span class="rq-id">RQ1</span>
+        <p><L zh="各时期中 before、same、after、无测试四类配对的比例如何变化？" en="How do the shares of before, same, after and untested pairs change across periods?" /></p>
+      </div>
+      <div class="rq">
+        <span class="rq-id">RQ2</span>
+        <p><L zh="上述变化在多大程度上可由提交方式（提交大小、squash 合并、批量导入）解释？" en="To what extent is that change explained by commit practice: commit size, squash merging, bulk imports?" /></p>
+      </div>
+    </div>
+
+    <div class="cw2-rivals">
+      <p class="rivals-q"><L zh="若 same 类比例上升，存在两种对立解释：" en="A rise in the share of same admits two rival explanations:" /></p>
+      <div class="rivals-grid">
+        <div class="rival">
+          <h3><L zh="解释 A：测试实践变化" en="Explanation A: testing practice" /></h3>
+          <p><L zh="测试与生产代码同步编写、同步提交的做法增多。" en="Tests are increasingly written and committed together with production code." /></p>
+        </div>
+        <span class="rivals-vs" aria-hidden="true"><L zh="对" en="vs" /></span>
+        <div class="rival">
+          <h3><L zh="解释 B：提交方式变化" en="Explanation B: commit practice" /></h3>
+          <p><L zh="squash 合并将分支压缩为单一提交，原有的先后关系在历史中不再可见。" en="Squash merging collapses a branch into one commit; the original order is no longer visible in the history." /></p>
+        </div>
+      </div>
+      <p class="rivals-h"><L html zh="<b>H1</b> 近期 same 比例上升。<b>H2</b> 控制提交方式后，H1 所述上升显著减弱或消失。"
+        en="<b>H1</b> The share of same increases in recent periods. <b>H2</b> The increase in H1 weakens substantially or disappears once commit practice is controlled for." /></p>
+    </div>
+
+    <!-- --- how order is read: the interactive commit graph --- -->
+    <h3 id="cw2-order" class="cw2-h3"><L zh="先后判定规则" en="Ordering rules" /></h3>
+    <p class="cw2-body"><L zh="先后关系由提交图的祖先关系判定，不使用时间戳。下图为同一分支在三种提交方式下的判定结果。" en="Order is determined by ancestry in the commit graph; timestamps are not used. The figure shows the classification of one branch under three commit practices." /></p>
+
+    <div class="cw2-graph-wrap">
+      <div class="cw2-seg" role="radiogroup" aria-label="Scenario">
+        <button type="button" role="radio" aria-checked="true" data-mode="test-first"><L zh="测试先提交" en="Test first" /></button>
+        <button type="button" role="radio" aria-checked="false" data-mode="code-first"><L zh="代码先提交" en="Code first" /></button>
+        <button type="button" role="radio" aria-checked="false" data-mode="squash"><L zh="Squash 合并" en="Squash merge" /></button>
+      </div>
+      <div class="cw2-graph-scroll">
+      <svg class="cw2-graph" data-mode="test-first" viewBox="0 0 600 200" role="img" aria-labelledby="cw2-graph-title">
+        <title id="cw2-graph-title">Commit graph: a feature branch with a test commit and a production commit, merged into main</title>
+        <text class="g-lane" x="20" y="38">main</text>
+        <text class="g-lane g-lane-feature" x="20" y="178">feature</text>
+        <line class="g-edge" x1="30" y1="60" x2="580" y2="60" />
+        <g class="g-branch">
+          <path class="g-edge" d="M120 60 C 165 60, 165 140, 210 140" />
+          <line class="g-edge" x1="210" y1="140" x2="390" y2="140" />
+          <path class="g-edge" d="M390 140 C 430 140, 430 60, 470 60" />
+        </g>
+        <circle class="g-node g-plain" cx="60" cy="60" r="7" />
+        <circle class="g-node g-plain" cx="120" cy="60" r="7" />
+        <circle class="g-node g-plain" cx="540" cy="60" r="7" />
+        <g class="g-mover g-t">
+          <circle class="g-node g-key" r="13" />
+          <text class="g-letter" dy="4.5">T</text>
+          <text class="g-file" y="34">FooTest.java</text>
+        </g>
+        <g class="g-mover g-p">
+          <circle class="g-node g-key" r="13" />
+          <text class="g-letter" dy="4.5">P</text>
+          <text class="g-file" y="34">Foo.java</text>
+        </g>
+        <g class="g-mover g-fix"><circle class="g-node g-plain" r="7" /></g>
+        <g class="g-merge">
+          <circle class="g-node g-plain" cx="470" cy="60" r="9" />
+          <text class="g-note" x="470" y="32">merge</text>
+        </g>
+        <g class="g-squash">
+          <circle class="g-node g-key" cx="470" cy="60" r="15" />
+          <text class="g-letter" x="470" y="64.5">T+P</text>
+          <text class="g-note" x="470" y="32">squash (#42)</text>
+          <text class="g-file" x="470" y="96">FooTest.java + Foo.java</text>
+        </g>
+      </svg>
+      </div>
+      <div class="cw2-verdict" aria-live="polite">
+        <span class="cw2-chip" data-cat="before"><i></i><b class="v-word">before</b></span>
+        <p class="v-text v-test-first"><L zh="T 为 P 的严格祖先，判定为 before。" en="T is a strict ancestor of P: before." /></p>
+        <p class="v-text v-code-first"><L zh="P 为 T 的严格祖先，判定为 after。" en="P is a strict ancestor of T: after." /></p>
+        <p class="v-text v-squash"><L zh="T 与 P 位于同一提交，判定为 same。原始编写顺序不可恢复；此即 H2 所针对的测量偏差。" en="T and P are in one commit: same. The original order is unrecoverable; this is the measurement bias H2 addresses." /></p>
+      </div>
+    </div>
+
+    <dl class="cw2-cats">
+      <div><dt><i style="background:var(--c-before)"></i>before</dt><dd><L zh="测试的创建提交是生产类创建提交的严格祖先" en="The test's creation commit is a strict ancestor of the class's" /></dd></div>
+      <div><dt><i style="background:var(--c-same)"></i>same</dt><dd><L zh="两者在同一个提交里创建" en="Both created in the same commit" /></dd></div>
+      <div><dt><i style="background:var(--c-after)"></i>after</dt><dd><L zh="生产类的创建提交是测试创建提交的严格祖先" en="The class's creation commit is a strict ancestor of the test's" /></dd></div>
+      <div><dt><i class="i-ring"></i>unordered</dt><dd><L zh="两个提交互不为祖先（并行分支），单独计数" en="Neither is an ancestor of the other (parallel branches); counted separately" /></dd></div>
+      <div><dt><i style="background:var(--c-untested)"></i><L zh="无测试" en="untested" /></dt><dd><L zh="截止日仍找不到配对的测试" en="No paired test by the cut-off" /></dd></div>
+    </dl>
+
+    <!-- --- interpretation rules --- -->
+    <div class="cw2-matrix">
+      <p class="mx-intro"><L zh="解读规则（预先登记，数据采集前确定）：" en="Interpretation rules (pre-registered, fixed before collection):" /></p>
+      <div class="mx-q">
+        <span class="mx-label"><L zh="same 比例近期上升" en="Share of same rises recently" /></span>
+        <div class="cw2-seg mx-seg" role="radiogroup" aria-label="same rises" data-q="rise">
+          <button type="button" role="radio" aria-checked="true" data-v="yes"><L zh="是" en="Yes" /></button>
+          <button type="button" role="radio" aria-checked="false" data-v="no"><L zh="否" en="No" /></button>
+        </div>
+      </div>
+      <div class="mx-q" data-dep>
+        <span class="mx-label"><L zh="小提交（≤ 5 个 .java）且非 squash 子集中上升仍存在" en="Rise persists in the small (≤ 5 .java), non-squash subset" /></span>
+        <div class="cw2-seg mx-seg" role="radiogroup" aria-label="rise persists" data-q="persist">
+          <button type="button" role="radio" aria-checked="true" data-v="no"><L zh="否" en="No" /></button>
+          <button type="button" role="radio" aria-checked="false" data-v="yes"><L zh="是" en="Yes" /></button>
+        </div>
+      </div>
+      <div class="mx-out" aria-live="polite">
+        <div class="mx-a" data-out="vanish">
+          <b><L zh="结论：H2 成立" en="Conclusion: H2 holds" /></b>
+          <p><L zh="变化来源于提交方式。近期 Git 历史在结构上不足以显示测试先行；以创建顺序进行跨时期比较无效。" en="The change stems from commit practice. Recent Git history is structurally unable to show test-first work; cross-period comparison by creation order is invalid." /></p>
+        </div>
+        <div class="mx-a" data-out="persist">
+          <b><L zh="结论：H2 不成立" en="Conclusion: H2 rejected" /></b>
+          <p><L zh="结果与测试同步编写增多相一致；无法区分测试先行与同步编写，亦不构成 TDD 证据。" en="Consistent with more concurrent test writing; test-first and concurrent writing remain indistinguishable, and no TDD evidence is implied." /></p>
+        </div>
+        <div class="mx-a" data-out="none">
+          <b><L zh="结论：无趋势" en="Conclusion: no trend" /></b>
+          <p><L zh="报告“无证据表明存在变化”，并结合检验效力讨论。近期新建类数量少，检验效力受限。" en="Report no evidence of change, with a discussion of statistical power. Few classes are created recently; power is limited." /></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- --- method --- -->
+    <h3 id="cw2-method" class="cw2-h3"><L zh="方法" en="Method" /></h3>
+    <p class="cw2-body"><L zh="处理管道由七个顺序步骤组成。全部定义与阈值于数据采集前冻结，记录于 config.yaml。" en="The pipeline consists of seven sequential steps. All definitions and thresholds are frozen in config.yaml before collection." /></p>
+
+    <div class="mt">
+      <ol class="mt-list">
+        <span class="mt-rail" aria-hidden="true"><i></i></span>
+        {steps.map((s, i) => (
+          <li><button type="button" class="mt-tab" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`cw2-mt-${i}`}>
+            <span class="mt-n">{i + 1}</span><span class="mt-t"><L zh={s.zh} en={s.en} /></span>
+          </button></li>
+        ))}
+      </ol>
+      <div class="mt-stage">
+        {steps.map((s, i) => (
+          <div class:list={['mt-panel', { on: i === 0 }]} id={`cw2-mt-${i}`} data-i={i}>
+            <span class="mt-pn" aria-hidden="true">{String(i + 1).padStart(2, '0')}<small>/07</small></span>
+            <h4><L zh={s.zh} en={s.en} /></h4>
+            <p><L zh={s.dZh} en={s.dEn} /></p>
+            <pre class="mt-ex">{s.ex}</pre>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <figure class="cw2-fig cw2-projects">
+      <figcaption>
+        <strong><L zh="图 1　研究项目及截止日生产类数量" en="Figure 1. Projects and production classes at cut-off" /></strong>
+        <span><L zh="纳入标准：Java；Maven 目录结构；历史 ≥ 15 年，覆盖 SVN、Git、GitHub PR 三阶段。高亮项为试点项目。" en="Inclusion: Java; Maven layout; ≥ 15 years of history spanning SVN, Git and GitHub PR. Highlighted: pilot projects." /></span>
+      </figcaption>
+      <ul class="pj-list">
+        {projects.map(p => (
+          <li class:list={['pj-row', { 'pj-pilot': p.pilot }]}>
+            <span class="pj-name">{p.name}</span>
+            <span class="pj-track"><span class="pj-bar" style={`--w:${(p.n / maxClasses) * 100}%`}></span></span>
+            <span class="pj-n">{p.n}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="cw2-note"><L zh="合计约 960 个生产类；按 60–70% 配对率估计约 600 对。" en="Approx. 960 production classes in total; approx. 600 pairs at a 60–70% linking rate." /></p>
+    </figure>
+
+    </div>
+  </section>
+
+  <!-- ================= PILOT ================= -->
+  <section class="card-base cw2-card cw2-chapter" aria-labelledby="cw2-pilot">
+    <h2 id="cw2-pilot" class="cw2-h2 slice"><L zh="可行性试点" en="Feasibility pilot" /></h2>
+    <div class="ch-main">
+    <p class="cw2-lede scrub"><L zh="试点对方案全部七个步骤进行端到端验证，范围限于两个最小项目。" en="The pilot validates all seven steps of the plan end to end, restricted to the two smallest projects." /></p>
+    <div class="cw2-prose">
+      <p class="cw2-lead-p"><L zh="正式采集以伦理审查确认为前提。试点仅读取提交元数据，未读取作者字段；结果不进入正式数据集。"
+        en="Full collection is conditional on ethics clearance. The pilot reads commit metadata only, no author fields; results are excluded from the final dataset." /></p>
+      <p><L zh="试点不用于得出研究结论。验证项：可实现性、运行成本、定义在真实数据上的缺陷。" en="The pilot does not support research conclusions. Items verified: implementability, run cost, and defects of definitions on real data." /></p>
+    </div>
+
+    <ol class="cw2-qa">
+      <li>
+        <span class="qa-q"><L zh="可实现性" en="Implementability" /></span>
+        <span class="qa-a"><b class="dc"><L zh="通过" en="Pass" /></b><L zh="七个步骤全部实现；依赖 PyDriller 与 git。" en="All seven steps implemented; dependencies: PyDriller and git." /></span>
+      </li>
+      <li>
+        <span class="qa-q"><L zh="运行成本" en="Run cost" /></span>
+        <span class="qa-a"><b class="dc">{totalSeconds} s</b><L zh={`处理 ${totalCommits.toLocaleString('en')} 个提交。按提交数线性外推，其余三个项目各需数分钟。`} en={`for ${totalCommits.toLocaleString('en')} commits. Linear extrapolation: a few minutes per remaining project.`} /></span>
+      </li>
+      <li>
+        <span class="qa-q"><L zh="定义缺陷" en="Definition defects" /></span>
+        <span class="qa-a"><b class="dc">6</b><L zh="项定义问题，见下文。" en="definition issues; see below." /></span>
+      </li>
+    </ol>
+
+    <p class="cw2-body"><L html zh="研究问题的实质性：commons-cli 近期的 <code>HelpFormatter</code> 与 <code>OptionFormatter</code> 均来自单个 squash PR（#314，21 个文件），判定为 same，属 H2 所描述的情形。"
+      en="Substance of the question: in commons-cli, the recent <code>HelpFormatter</code> and <code>OptionFormatter</code> both originate from one squash PR (#314, 21 files) and are classified as same, the case described by H2." /></p>
+
+    <figure class="cw2-fig" id="cw2-figs">
+      <figcaption>
+        <strong><L zh="图 2　截止日存在的生产类：配对测试的先后类别" en="Figure 2. Production classes at cut-off, by order category of the paired test" /></strong>
+        <span><L zh="依据提交图祖先关系判定；未使用时间戳。" en="Determined by commit-graph ancestry; timestamps not used." /></span>
+      </figcaption>
+      <ul class="cw2-legend" data-legend="cats"></ul>
+      <div class="cw2-segbars" data-chart="cats"></div>
+      <details class="cw2-table"><summary><L zh="查看数据表" en="Show data table" /></summary><div data-table="cats"></div></details>
+    </figure>
+
+    <figure class="cw2-fig">
+      <figcaption>
+        <strong><L zh="图 3　关闭重命名追踪后类别翻转的配对比例（§5.2）" en="Figure 3. Share of pairs whose category flips with rename tracking disabled (§5.2)" /></strong>
+        <span><L zh="按生产类创建时期分组；n < 5 的组以浅色显示，仅作参考。" en="Grouped by period of class creation; groups with n < 5 shown faded, indicative only." /></span>
+      </figcaption>
+      <div class="cw2-hbars" data-chart="flips"></div>
+      <p class="cw2-note"><L zh="commons-cli 2002–2004 组翻转率 55%。成因：2010 年目录迁移（src/java → src/main/java）在无重命名追踪时被识别为新建。重命名追踪为必需项。"
+         en="commons-cli 2002–2004: 55% flip rate. Cause: the 2010 layout move (src/java → src/main/java) registers as creation without rename tracking. Rename tracking is mandatory." /></p>
+      <details class="cw2-table"><summary><L zh="查看数据表" en="Show data table" /></summary><div data-table="flips"></div></details>
+    </figure>
+
+    <figure class="cw2-fig">
+      <figcaption>
+        <strong><L zh="图 4　各三年时期提交数，按工作流标签" en="Figure 4. Commits per three-year period, by workflow label" /></strong>
+        <span><L zh="两项目共用纵轴；2026 年数据截至 11 月。" en="Shared y-axis; 2026 data to November." /></span>
+      </figcaption>
+      <div class="cw2-fig-tools">
+        <ul class="cw2-legend" data-legend="wf"></ul>
+        <label class="cw2-switch"><input type="checkbox" data-toggle="bots" /><span><L zh="排除依赖升级提交" en="Exclude dependency bumps" /></span></label>
+      </div>
+      <div class="cw2-multiples" data-chart="wf"></div>
+      <p class="cw2-note"><L zh="两项目均呈现 SVN、直接提交、PR 三阶段；首个 PR 痕迹均出现于 2019 年。PR 类提交以依赖升级为主，不创建类；开关可将其排除。"
+         en="Both projects show three phases: SVN, direct commits, PRs; first PR traces in 2019. PR commits are dominated by dependency bumps, which create no classes; the switch excludes them." /></p>
+      <details class="cw2-table"><summary><L zh="查看数据表" en="Show data table" /></summary><div data-table="wf"></div></details>
+    </figure>
+
+    <h3 id="cw2-decisions" class="cw2-h3"><L zh="试点发现的定义问题" en="Definition issues found by the pilot" /></h3>
+    <p class="cw2-body"><L zh="以下六项是在 commons-cli 与 commons-csv 上运行试点时观察到的问题，按对结论的影响程度排序。每项列出试点证据与修订建议。" en="The six items below were observed when running the pilot on commons-cli and commons-csv, ordered by impact on the conclusions. Each lists the pilot evidence and a proposed revision." /></p>
+
+    <ol class="cw2-decisions">
+      <li>
+        <details>
+          <summary>
+            <span class="d-title"><L zh="样本仅含截止日存在的类：幸存者偏差" en="Sample restricted to classes present at cut-off: survivorship bias" /></span>
+            <span class="d-tag"><L zh="样本" en="Sampling" /></span>
+          </summary>
+          <div class="d-body">
+            <div class="cw2-meters">
+              <div class="cw2-meter" data-ever="81" data-alive="36"><span class="m-name">commons-cli</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val"><L zh="历史 81，现存 36" en="81 historical, 36 present" /></span></div>
+              <div class="cw2-meter" data-ever="22" data-alive="12"><span class="m-name">commons-csv</span><span class="m-track"><span class="m-fill"></span></span><span class="m-val"><L zh="历史 22，现存 12" en="22 historical, 12 present" /></span></div>
+            </div>
+            <p><L zh="超过半数生产类已被删除。仅分析现存类会使早期时期只含幸存者，可能单独产生趋势。修订建议：分析单位改为“曾存在的生产类谱系”，配对限于该类存续期间的测试。"
+               en="More than half of all production classes have been deleted. Restricting to present classes leaves early periods with survivors only, which can produce a trend on its own. Proposed revision: unit of analysis becomes every production-class lineage that ever existed, paired with tests from its lifetime." /></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="d-title"><L zh="批量导入阈值（> 50 个 .java）对小项目失效" en="Bulk-import threshold (> 50 .java files) fails for small projects" /></span>
+            <span class="d-tag"><L zh="方法" en="Method" /></span>
+          </summary>
+          <div class="d-body">
+            <p><L html zh="commons-cli 首个提交 <code>aae50c58</code>（自 sandbox 迁入）新增 21 个 .java，为 36 个现存类中 12 个的创建提交。commons-csv 捐赠提交 <code>e23e79e0</code> 含 7 个文件，2005–2007 年 4 个 same 均源于此。“SVN 迁移后首个提交”规则在两项目中均对应 0 个 .java 新增：git-svn 逐提交转换，不存在单一迁移提交。"
+               en="commons-cli's first commit <code>aae50c58</code> (imported from the sandbox) adds 21 .java files and is the creation commit of 12 of 36 present classes. commons-csv's donation commit <code>e23e79e0</code> contains 7 files; all four same pairs of 2005–2007 derive from it. The “first commit after SVN migration” rule maps to 0 .java additions in both projects: git-svn converts commit by commit, so no single migration commit exists." /></p>
+            <p><L zh="修订建议：批量导入 = 仓库首个提交 + 人工确认的导入清单 + 相对阈值（单次新增超过当时 .java 总数的 30%）。清单记录于 config.yaml。"
+               en="Proposed revision: bulk import = first repository commit + manually confirmed import list + relative threshold (single addition > 30% of the .java files then present). List recorded in config.yaml." /></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="d-title"><L zh="重命名与大幅修改同时发生时谱系断裂" en="Lineage breaks under simultaneous rename and rewrite" /></span>
+            <span class="d-tag"><L zh="方法" en="Method" /></span>
+          </summary>
+          <div class="d-body">
+            <p><L html zh="<code>GnuParser</code> 的测试于 2002 年与生产类同时提交。2008 年 <code>GnuParseTest</code> 更名为 <code>GnuParserTest</code> 并同时重排格式，相似度低于 git 默认阈值 50%，被识别为新建，该配对被误判为 after。"
+               en="The test of <code>GnuParser</code> was committed together with the class in 2002. In 2008 <code>GnuParseTest</code> was renamed <code>GnuParserTest</code> and reformatted in the same commit; similarity fell below git's default 50% threshold, the file registered as new, and the pair was misclassified as after." /></p>
+            <p><L zh="修订建议：人工抽查单列此类错误；§5.2 增加相似度阈值 30% 的敏感性分析。" en="Proposed revision: record this error class separately in the manual check; add a 30% similarity-threshold sensitivity run to §5.2." /></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="d-title"><L zh="依赖升级提交占 PR 类提交多数" en="Dependency-bump commits dominate PR commits" /></span>
+            <span class="d-tag"><L zh="方法" en="Method" /></span>
+          </summary>
+          <div class="d-body">
+            <p><L zh="pr_merge 324 个中 265 个、pr_squash 495 个中 338 个为依赖升级。此类提交不创建类，不影响配对分析，但会抬高各时期 squash 占比。修订建议：描述统计排除此类提交，或仅在创建生产类的提交中计算 squash 占比。"
+               en="265 of 324 pr_merge and 338 of 495 pr_squash commits are dependency bumps. They create no classes and do not affect pairing, but inflate the per-period squash share. Proposed revision: exclude them from descriptive statistics, or compute the squash share over class-creating commits only." /></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="d-title"><L zh="部分 before 源于抽取类重构" en="Some before pairs derive from extract-class refactoring" /></span>
+            <span class="d-tag"><L zh="方法" en="Method" /></span>
+          </summary>
+          <div class="d-body">
+            <p><L html zh="commons-csv <code>Lexer</code>：测试于 2012-03-07 随“自 CSVParser 抽取 lexer”建立，生产类文件于 2012-03-15 拆出。代码在此前已存在于其他文件。人工抽查项“before 是否可信”为必要项。"
+               en="commons-csv <code>Lexer</code>: the test was created on 2012-03-07 with the extraction of the lexer from CSVParser; the production file was split out on 2012-03-15. The code pre-existed in another file. The manual-check item “credible before” is therefore required." /></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="d-title"><L zh="近期时期新建类数量少" en="Few classes created in recent periods" /></span>
+            <span class="d-tag"><L zh="报告" en="Reporting" /></span>
+          </summary>
+          <div class="d-body">
+            <p><L zh="新建类集中于早期；近期每项目仅数个至十余个。修订建议：核心图合并五项目，分项目图置于附录；RQ2 小提交子集样本更小，预先采用“检验效力有限”的表述。"
+               en="Class creation concentrates in early periods; recent periods add a few to a dozen per project. Proposed revision: pool the five projects in the core figure, per-project figures in the appendix; the RQ2 small-commit subset is smaller still, so limited power is stated in advance." /></p>
+          </div>
+        </details>
+      </li>
+    </ol>
+    </div>
+  </section>
+
+  <!-- ================= ROLE ASSIGNMENT LINK ================= -->
+  <a class="cw2-stage cw2-next" href="/comp0104-cw2/draw/">
+    <span class="nx-t"><L zh="角色分配" en="Role assignment" /></span>
+  </a>
+
+  <p class="cw2-foot">
+    <L html zh={`数据来源：commons-csv <code>${data.meta[0].head.slice(0, 8)}</code>、commons-cli <code>${data.meta[1].head.slice(0, 8)}</code>（截止 2026-11-30）；运行日期 2026-12-04。仅采集提交元数据，未读取作者字段。`}
+       en={`Data source: commons-csv <code>${data.meta[0].head.slice(0, 8)}</code>, commons-cli <code>${data.meta[1].head.slice(0, 8)}</code> (cut-off 2026-11-30); run 2026-12-04. Commit metadata only; author fields not read.`} />
+  </p>
+</div>
+
+<div class="cw2-tip" role="tooltip" hidden></div>
+
+<style is:global>
+.cw2 {
+  --c-before: #257de0; --c-same: #f47230; --c-after: #00b894; --c-untested: #f2a600;
+  --c-svn: #ee7fac; --c-direct: #008a17; --c-squash: #6a4ce2; --c-merge: #ec4647;
+  --ink-1: rgba(0,0,0,.86); --ink-2: rgba(0,0,0,.6); --ink-3: rgba(0,0,0,.42);
+  --grid: rgba(0,0,0,.08); --axis: rgba(0,0,0,.24);
+  --soft: oklch(0.96 0.015 var(--hue)); --soft-2: oklch(0.92 0.03 var(--hue));
+  --accent: oklch(0.55 0.15 var(--hue));
+  --track: oklch(0.90 0.04 var(--hue));
+  --stage: oklch(0.24 0.05 var(--hue));
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  display: flex; flex-direction: column; gap: 1rem; color: var(--ink-1);
+}
+html.dark .cw2 {
+  --c-before: #338ced; --c-same: #e76624; --c-after: #00a888; --c-untested: #d28e05;
+  --c-svn: #e24d8b; --c-direct: #0aac23; --c-squash: #9887ef; --c-merge: #eb6263;
+  --ink-1: rgba(255,255,255,.88); --ink-2: rgba(255,255,255,.62); --ink-3: rgba(255,255,255,.42);
+  --grid: rgba(255,255,255,.08); --axis: rgba(255,255,255,.22);
+  --soft: oklch(0.27 0.02 var(--hue)); --soft-2: oklch(0.32 0.035 var(--hue));
+  --accent: oklch(0.78 0.12 var(--hue));
+  --track: oklch(0.33 0.04 var(--hue));
+  --stage: oklch(0.25 0.055 var(--hue));
+}
+.cw2[data-lang="zh"] .l-en, .cw2[data-lang="en"] .l-zh { display: none; }
+.cw2 { --on-primary-ink: #fff; }
+html.dark .cw2 { --on-primary-ink: oklch(0.2 0.03 var(--hue)); }
+.cw2 code { font-family: var(--mono); font-size: .86em; padding: .08em .35em; border-radius: .35rem; background: var(--soft); color: var(--accent); }
+.cw2 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- stage (hero + draw): a deep panel in both modes, dark-surface data palette ---------- */
+.cw2-stage {
+  /* follows the blog: white card tinted with the theme hue in light mode, the dark card in dark mode */
+  --stage: var(--card-bg);
+  --s-1: var(--ink-1); --s-2: var(--ink-2); --s-3: var(--ink-3);
+  --s-line: oklch(0.55 0.10 var(--hue) / .16);
+  --w-1: oklch(0.70 0.14 var(--hue) / .05); --w-2: oklch(0.70 0.14 var(--hue) / .09); --w-3: oklch(0.70 0.14 var(--hue) / .15);
+  --s-deep: oklch(0.70 0.14 var(--hue) / .07);
+  --glow: oklch(0.55 0.15 var(--hue));
+  --glow-soft: oklch(0.70 0.14 var(--hue) / .35);
+  --on-primary: #fff;
+  --tint-a: oklch(0.88 0.07 var(--hue) / .75); --tint-b: oklch(0.92 0.05 calc(var(--hue) + 40) / .6);
+  --dots: oklch(0.55 0.10 var(--hue) / .14);
+  --err: #c62828;
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: var(--radius-large); padding: 2.25rem 2.25rem 2rem;
+  background: var(--stage);
+  color: var(--s-1);
+}
+html.dark .cw2-stage {
+  --s-line: rgba(255,255,255,.12);
+  --w-1: rgba(255,255,255,.05); --w-2: rgba(255,255,255,.08); --w-3: rgba(255,255,255,.14);
+  --s-deep: rgba(0,0,0,.2);
+  --glow: oklch(0.80 0.13 var(--hue));
+  --glow-soft: oklch(0.80 0.13 var(--hue) / .5);
+  --on-primary: oklch(0.2 0.03 var(--hue));
+  --tint-a: oklch(0.40 0.10 var(--hue) / .45); --tint-b: oklch(0.36 0.08 calc(var(--hue) + 40) / .3);
+  --dots: rgba(255,255,255,.07);
+  --err: #ffb0b0;
+}
+.cw2-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+.cw2-stage code { background: var(--w-2); color: var(--glow); }
+@media (max-width: 640px) { .cw2-stage { padding: 1.6rem 1.25rem 1.5rem; } }
+
+.cw2-topline { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; }
+.cw2-course { font-size: .85rem; color: var(--s-2); margin: 0; line-height: 1.5; }
+.cw2-course-sub { display: block; color: var(--s-3); }
+.cw2-lang { display: inline-flex; flex: none; padding: 3px; border-radius: 999px; background: var(--w-1); border: 1px solid var(--s-line); }
+.cw2-lang button { font-size: .8rem; padding: .25rem .8rem; border-radius: 999px; color: var(--s-2); transition: background .2s, color .2s; }
+.cw2-lang button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+
+.cw2-title { margin: 2.4rem 0 1.1rem; font-weight: 800; letter-spacing: -.035em; line-height: .98; font-size: clamp(2.9rem, 8.4vw, 5.6rem); color: var(--s-1); }
+.cw2-title .t-line { display: block; }
+/* the dash of "Test–Production" is drawn as a commit-graph edge: test node first, then the edge, then production */
+.cw2-title .t-pair { display: flex; align-items: baseline; gap: .16em; }
+.cw2-title .t-link { position: relative; flex: 1 1 auto; min-width: 1.1em; align-self: center; height: .4em; margin-top: .06em; }
+.cw2-title .t-link i { position: absolute; left: .12em; right: .12em; top: 50%; height: max(2px, .035em); margin-top: max(-1px, -.0175em); background: var(--primary); transform-origin: left center; }
+.cw2-title .t-link::before, .cw2-title .t-link::after { content: ""; position: absolute; top: 50%; width: .2em; height: .2em; margin-top: -.1em; border-radius: 50%; box-sizing: border-box; }
+.cw2-title .t-link::before { left: 0; background: var(--primary); }
+.cw2-title .t-link::after { right: 0; background: var(--stage); border: max(2px, .035em) solid var(--primary); }
+.cw2-title .t-tail { font-size: max(.3em, 1.05rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.3; color: var(--s-2); margin-top: .55em; }
+.cw2-subtitle { margin: 0 0 1.75rem; font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 500; color: var(--s-2); letter-spacing: -.005em; }
+.cw2-subtitle > span { display: block; margin-top: .3rem; font-size: .8rem; font-weight: 400; color: var(--s-3); }
+.cw2-hero-lead { font-size: 1.08rem; line-height: 1.75; color: var(--s-2); max-width: 34em; margin: 0; }
+
+.hero-fig { margin: 2rem -.5rem 0; }
+.hero-scroll { overflow-x: auto; scrollbar-width: thin; }
+.hero-svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (max-width: 700px) { .hero-svg { min-width: 640px; } }
+.hero-svg .h-lane { font: 600 13px var(--mono); fill: var(--s-1); }
+.hero-svg .h-year { font: 12px var(--mono); fill: var(--s-3); }
+.hero-svg .h-grid { stroke: var(--s-line); stroke-width: 1; }
+.hero-svg .h-base { stroke: var(--axis); stroke-width: 1; }
+.hero-svg .h-ann { stroke: var(--s-3); stroke-width: 1; stroke-dasharray: 2 3; }
+.hero-svg .h-ann-t { font: 11.5px var(--mono); fill: var(--s-2); }
+.hero-svg .h-dot { stroke: var(--stage); stroke-width: 1.2; }
+.hero-svg .h-head { stroke: var(--glow); stroke-width: 1.5; }
+.hero-svg .h-head-t { font: 700 15px var(--mono); fill: var(--glow); }
+.hero-svg .h-cross { stroke: var(--s-2); stroke-width: 1; pointer-events: none; }
+.hero-svg .h-hit { fill: transparent; cursor: crosshair; }
+.hero-fig figcaption { padding: .9rem .5rem 0; display: flex; flex-direction: column; gap: .6rem; }
+.hero-cap-text { font-size: .86rem; line-height: 1.65; color: var(--s-2); max-width: 46em; }
+.hero-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; margin: 0; padding: 0; font-size: .8rem; color: var(--s-2); }
+.hero-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.hero-legend i { width: .7rem; height: .7rem; border-radius: 2px; }
+.hero-legend i.dot { border-radius: 50%; }
+.hero-legend .sep { width: 1px; height: .9rem; background: var(--s-line); }
+
+/* hero load sequence: one orchestrated moment */
+.cw2-hero.pre .cw2-title .t-line, .cw2-hero.pre .cw2-hero-lead { opacity: 0; transform: translateY(.4em); filter: blur(6px); }
+.cw2-hero .cw2-title .t-line, .cw2-hero .cw2-hero-lead { transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); }
+.cw2-hero .cw2-title .t-line:nth-child(2) { transition-delay: .08s; }
+.cw2-hero .cw2-title .t-line:nth-child(3) { transition-delay: .9s; }
+.cw2-hero .t-link i { transition: transform 1s cubic-bezier(.65, 0, .25, 1) .35s; }
+.cw2-hero .t-link::after, .cw2-hero .t-b { transition: opacity .6s ease 1.15s, transform .8s var(--ease-out) 1.15s; }
+.cw2-hero.pre .t-link i { transform: scaleX(0); }
+.cw2-hero.pre .t-link::after { opacity: 0; transform: scale(.3); }
+.cw2-hero.pre .t-b { opacity: 0; transform: translateX(-.15em); }
+.cw2-hero .t-b { display: inline-block; }
+.cw2-hero .cw2-hero-lead { transition-delay: .36s; }
+
+/* ---------- reading cards ---------- */
+.cw2-card { padding: 2.25rem 2.4rem; }
+@media (max-width: 640px) { .cw2-card { padding: 1.6rem 1.25rem; } }
+.cw2-h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 1.25rem; color: var(--ink-1); scroll-margin-top: 6rem; }
+.cw2-h3 { font-size: 1.25rem; font-weight: 700; margin: 3rem 0 .6rem; color: var(--ink-1); scroll-margin-top: 6rem; display: flex; align-items: center; gap: .6rem; }
+.cw2-h3::before { content: ""; width: .9rem; height: 3px; border-radius: 3px; background: var(--primary); flex: none; }
+.cw2-prose { max-width: 40em; }
+.cw2-prose p { margin: 0 0 1rem; line-height: 1.85; color: var(--ink-2); }
+.cw2-prose strong { color: var(--ink-1); font-weight: 600; }
+.cw2 .cw2-lead-p { font-size: 1.15rem; line-height: 1.75; color: var(--ink-1); }
+.cw2-body { line-height: 1.8; color: var(--ink-2); max-width: 42em; margin: 0 0 1.25rem; }
+.cw2-note { font-size: .9rem; line-height: 1.7; color: var(--ink-2); margin: .9rem 0 0; max-width: 42em; }
+.cw2-foot { font-size: .8rem; color: var(--ink-3); text-align: center; margin: .25rem 1rem 0; line-height: 1.7; }
+
+.cw2-rqs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.75rem 0 0; }
+.rq { padding: 1.1rem 1.2rem; border-radius: .9rem; background: var(--soft); }
+.rq-id { display: inline-block; font: 700 .78rem var(--mono); color: var(--accent); margin-bottom: .4rem; }
+.rq p { margin: 0; line-height: 1.7; color: var(--ink-1); }
+@media (max-width: 640px) { .cw2-rqs { grid-template-columns: 1fr; } }
+
+.cw2-rivals { margin-top: 2rem; }
+.rivals-q { color: var(--ink-2); line-height: 1.8; margin: 0 0 .9rem; max-width: 42em; }
+.rivals-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: stretch; }
+.rival { padding: 1.2rem 1.25rem; border-radius: .9rem; border: 1.5px solid var(--soft-2); }
+.rival h3 { margin: 0 0 .4rem; font-size: 1.1rem; font-weight: 700; color: var(--ink-1); }
+.rival p { margin: 0; line-height: 1.7; color: var(--ink-2); font-size: .95rem; }
+.rivals-vs { align-self: center; font-weight: 700; color: var(--accent); font-size: .95rem; }
+.rivals-h { margin: 1rem 0 0; line-height: 1.85; color: var(--ink-2); max-width: 42em; }
+.rivals-h b { font-family: var(--mono); color: var(--accent); margin-right: .35em; }
+.rivals-h b:not(:first-child) { margin-left: .6em; }
+@media (max-width: 640px) { .rivals-grid { grid-template-columns: 1fr; } .rivals-vs { justify-self: center; } }
+
+/* --- order explainer graph --- */
+.cw2-graph-wrap { margin-top: .5rem; padding: 1.25rem 1.25rem 1.5rem; border-radius: .9rem; background: var(--soft); }
+.cw2-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: .7rem; background: var(--soft-2); }
+.cw2-seg button { font-size: .88rem; padding: .4rem .9rem; border-radius: .55rem; color: var(--ink-2); transition: background .2s, color .2s; }
+.cw2-seg button:hover { color: var(--ink-1); }
+.cw2-seg button[aria-checked="true"] { background: var(--card-bg); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.cw2-graph { display: block; width: 100%; height: auto; margin: 1rem 0 .5rem; overflow: visible; }
+.cw2-graph .g-lane { font-size: 12px; fill: var(--ink-3); font-family: var(--mono); transition: opacity .45s; }
+.cw2-graph[data-mode="squash"] .g-lane-feature { opacity: 0; }
+.cw2-graph-scroll { overflow-x: auto; margin: 0 -.25rem; padding: 0 .25rem; }
+@media (max-width: 640px) { .cw2-graph { min-width: 460px; } .cw2-graph-wrap { padding: 1rem .9rem 1.25rem; } }
+.cw2-graph .g-edge { stroke: var(--axis); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.cw2-graph .g-node.g-plain { fill: var(--card-bg); stroke: var(--axis); stroke-width: 2.5; }
+.cw2-graph .g-node.g-key { fill: var(--primary); stroke: var(--card-bg); stroke-width: 3; }
+.cw2-graph .g-letter { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.cw2-graph .g-file { font-size: 11.5px; fill: var(--ink-2); text-anchor: middle; font-family: var(--mono); }
+.cw2-graph .g-note { font-size: 11.5px; fill: var(--ink-3); text-anchor: middle; font-family: var(--mono); }
+.cw2-graph .g-mover, .cw2-graph .g-branch, .cw2-graph .g-merge, .cw2-graph .g-squash { transition: transform .7s cubic-bezier(.65,0,.25,1), opacity .45s ease; }
+.cw2-graph .g-t   { transform: translate(210px, 140px); }
+.cw2-graph .g-p   { transform: translate(300px, 140px); }
+.cw2-graph .g-fix { transform: translate(390px, 140px); }
+.cw2-graph[data-mode="code-first"] .g-t { transform: translate(300px, 140px); }
+.cw2-graph[data-mode="code-first"] .g-p { transform: translate(210px, 140px); }
+.cw2-graph[data-mode="squash"] .g-t, .cw2-graph[data-mode="squash"] .g-p, .cw2-graph[data-mode="squash"] .g-fix { transform: translate(470px, 60px) scale(.4); opacity: 0; }
+.cw2-graph .g-squash { opacity: 0; transform-origin: 470px 60px; transform: scale(.4); }
+.cw2-graph[data-mode="squash"] .g-squash { opacity: 1; transform: scale(1); transition-delay: .35s; }
+.cw2-graph[data-mode="squash"] .g-branch, .cw2-graph[data-mode="squash"] .g-merge { opacity: 0; }
+.cw2-verdict { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; align-items: start; }
+.cw2-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem .35rem .65rem; border-radius: 999px; background: var(--card-bg); font-size: 1.05rem; }
+.cw2-chip i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--c-before); transition: background .3s; }
+.cw2-chip[data-cat="after"] i { background: var(--c-after); }
+.cw2-chip[data-cat="same"] i { background: var(--c-same); }
+.cw2-chip b { font-family: var(--mono); font-weight: 600; color: var(--ink-1); }
+.cw2-verdict .v-text { grid-column: 2; margin: .3rem 0 0; line-height: 1.7; color: var(--ink-2); display: none; }
+.cw2-verdict[data-mode="test-first"] .v-test-first, .cw2-verdict[data-mode="code-first"] .v-code-first, .cw2-verdict[data-mode="squash"] .v-squash { display: block; }
+@media (max-width: 640px) { .cw2-verdict { grid-template-columns: 1fr; } .cw2-verdict .v-text { grid-column: 1; } }
+
+.cw2-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .9rem 1.5rem; margin: 1.5rem 0 0; }
+.cw2-cats dt { display: flex; align-items: center; gap: .5rem; font: 600 .88rem var(--mono); color: var(--ink-1); }
+.cw2-cats dt i { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
+.cw2-cats dt i.i-ring { border: 2px solid var(--ink-3); }
+.cw2-cats dd { margin: .2rem 0 0 1.2rem; font-size: .88rem; color: var(--ink-2); line-height: 1.6; }
+
+/* --- interpretation matrix --- */
+.cw2-matrix { margin-top: 2rem; padding: 1.4rem 1.4rem 1.2rem; border-radius: .9rem; border: 1.5px solid var(--soft-2); }
+.mx-intro { margin: 0 0 1rem; color: var(--ink-2); line-height: 1.75; }
+.mx-q { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; padding: .6rem 0; border-top: 1px solid var(--line-divider); transition: opacity .3s; }
+.mx-label { color: var(--ink-1); font-weight: 500; line-height: 1.5; flex: 1 1 18rem; }
+.mx-q[data-off="true"] { opacity: .35; pointer-events: none; }
+.mx-out { position: relative; margin-top: .8rem; display: grid; }
+.mx-a { grid-area: 1 / 1; padding: 1rem 1.1rem; border-radius: .8rem; background: var(--soft); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .45s var(--ease-out); pointer-events: none; }
+.mx-a.on { opacity: 1; transform: none; pointer-events: auto; }
+.mx-a b { display: block; color: var(--ink-1); margin-bottom: .25rem; }
+.mx-a p { margin: 0; color: var(--ink-2); line-height: 1.7; }
+
+/* --- projects --- */
+.pj-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.pj-row { display: grid; grid-template-columns: 10.5rem 1fr 3rem; align-items: center; gap: .9rem; font-size: .86rem; }
+.pj-name { font-family: var(--mono); color: var(--ink-2); font-size: .8rem; }
+.pj-track { height: 14px; display: flex; align-items: center; }
+.pj-bar { height: 14px; border-radius: 0 4px 4px 0; background: var(--soft-2); width: var(--w); min-width: 3px; transform-origin: left; }
+.pj-pilot .pj-bar { background: var(--primary); }
+.pj-pilot .pj-name { color: var(--ink-1); font-weight: 600; }
+.pj-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-1); }
+@media (max-width: 560px) { .pj-row { grid-template-columns: 1fr 2.5rem; } .pj-track { grid-column: 1 / 3; grid-row: 2; } }
+
+/* --- deliverables & timeline --- */
+/* --- pilot Q&A --- */
+.cw2-qa { list-style: none; margin: 1.5rem 0 1.75rem; padding: 0; display: flex; flex-direction: column; }
+.cw2-qa li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--line-divider); align-items: baseline; }
+.cw2-qa li:last-child { border-bottom: 1px solid var(--line-divider); }
+.qa-q { font-weight: 600; color: var(--ink-1); line-height: 1.5; }
+.qa-a { color: var(--ink-2); line-height: 1.6; }
+.qa-a b { display: inline-block; margin-right: .5rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; color: var(--accent); vertical-align: -.08em; }
+@media (max-width: 640px) { .cw2-qa li { grid-template-columns: 1fr; gap: .3rem; } }
+
+/* --- figures --- */
+.cw2-fig { margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line-divider); }
+.cw2-fig figcaption { display: flex; flex-direction: column; gap: .2rem; margin-bottom: .9rem; }
+.cw2-fig figcaption strong { font-size: 1.02rem; color: var(--ink-1); font-weight: 600; }
+.cw2-fig figcaption span { font-size: .85rem; color: var(--ink-2); line-height: 1.6; }
+.cw2-fig-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.cw2-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; list-style: none; padding: 0; margin: 0 0 .9rem; font-size: .85rem; color: var(--ink-2); }
+.cw2-legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.cw2-legend i { width: .75rem; height: .75rem; border-radius: 3px; }
+.cw2-switch { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--ink-2); cursor: pointer; margin-bottom: .9rem; }
+.cw2-switch input { appearance: none; width: 2.1rem; height: 1.2rem; border-radius: 999px; background: var(--track); position: relative; cursor: pointer; transition: background .2s; }
+.cw2-switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.2rem - 4px); height: calc(1.2rem - 4px); border-radius: 50%; background: var(--card-bg); transition: transform .2s; }
+.cw2-switch input:checked { background: var(--primary); }
+.cw2-switch input:checked::after { transform: translateX(.9rem); }
+
+.cw2-segbars { display: flex; flex-direction: column; gap: 1rem; }
+.sb-row { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 1rem; }
+.sb-label { font-size: .88rem; color: var(--ink-2); line-height: 1.35; }
+.sb-label b { display: block; color: var(--ink-1); font-weight: 600; font-family: var(--mono); font-size: .85rem; }
+.sb-bar { display: flex; gap: 2px; height: 28px; transform-origin: left; }
+.sb-part { position: relative; height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: .5rem; font-size: .78rem; font-weight: 600; color: #fff; white-space: nowrap; outline-offset: 2px; cursor: default; transition: filter .15s; }
+.sb-part[data-cat="untested"] { color: #0b0b0b; }
+.sb-part:hover, .sb-part:focus-visible { filter: brightness(1.08); }
+@media (max-width: 640px) { .sb-row { grid-template-columns: 1fr; gap: .4rem; } }
+
+.cw2-hbars { display: flex; flex-direction: column; gap: .45rem; }
+.hb-row { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 1rem; }
+.hb-label { font-size: .82rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hb-label b { font-family: var(--mono); font-weight: 500; color: var(--ink-1); font-size: .8rem; }
+.hb-track { position: relative; height: 18px; display: flex; align-items: center; }
+.hb-bar { height: 18px; border-radius: 0 4px 4px 0; background: var(--primary); min-width: 2px; transform-origin: left; }
+.hb-row.low .hb-bar { opacity: .4; }
+.hb-val { margin-left: .5rem; font-size: .8rem; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hb-row.gap-top { margin-top: .6rem; }
+@media (max-width: 640px) { .hb-row { grid-template-columns: 7.5rem 1fr; gap: .5rem; } }
+
+.cw2-multiples { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 720px) { .cw2-multiples { grid-template-columns: 1fr; } }
+.wf-panel h3 { font-family: var(--mono); font-size: .85rem; font-weight: 600; color: var(--ink-1); margin: 0 0 .25rem; }
+.wf-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wf-panel .tick { font-size: 10px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wf-panel .grid { stroke: var(--grid); stroke-width: 1; }
+.wf-panel .base { stroke: var(--axis); stroke-width: 1; }
+.wf-panel .col { transform-box: fill-box; transform-origin: bottom; }
+.wf-panel .col:hover .seg { opacity: .85; }
+.wf-panel .hit { fill: transparent; }
+
+/* charts grow once, when first scrolled into view */
+@keyframes cw2-grow-x { from { transform: scaleX(0); } }
+@keyframes cw2-grow-y { from { transform: scaleY(0); } }
+.cw2-fig.reveal:not(.settled) .sb-bar, .cw2-fig.reveal:not(.settled) .hb-bar, .cw2-fig.reveal:not(.settled) .pj-bar { animation: cw2-grow-x 1s var(--ease-out) both; }
+.cw2-fig.reveal:not(.settled) .wf-panel .col { animation: cw2-grow-y .9s var(--ease-out) both; }
+.cw2-fig.reveal:not(.settled) .hb-row:nth-child(2) .hb-bar, .cw2-fig.reveal:not(.settled) .pj-row:nth-child(2) .pj-bar { animation-delay: .06s; }
+.cw2-fig.reveal:not(.settled) .hb-row:nth-child(3) .hb-bar, .cw2-fig.reveal:not(.settled) .pj-row:nth-child(3) .pj-bar { animation-delay: .12s; }
+.cw2-fig.reveal:not(.settled) .hb-row:nth-child(4) .hb-bar, .cw2-fig.reveal:not(.settled) .pj-row:nth-child(4) .pj-bar { animation-delay: .18s; }
+.cw2-fig.reveal:not(.settled) .hb-row:nth-child(n+5) .hb-bar, .cw2-fig.reveal:not(.settled) .pj-row:nth-child(5) .pj-bar { animation-delay: .24s; }
+.cw2-fig.reveal:not(.settled) .sb-row:nth-child(2) .sb-bar { animation-delay: .1s; }
+.cw2-fig:not(.reveal) .sb-bar, .cw2-fig:not(.reveal) .hb-bar, .cw2-fig:not(.reveal) .pj-bar { transform: scaleX(0); }
+.cw2-fig:not(.reveal) .wf-panel .col { transform: scaleY(0); }
+
+.cw2-table { margin-top: .9rem; font-size: .85rem; }
+.cw2-table summary { cursor: pointer; color: var(--accent); width: fit-content; border-radius: .3rem; }
+.cw2-table table { border-collapse: collapse; margin-top: .6rem; font-variant-numeric: tabular-nums; width: 100%; max-width: 36rem; }
+.cw2-table th, .cw2-table td { text-align: right; padding: .3rem .6rem; border-bottom: 1px solid var(--line-divider); color: var(--ink-2); }
+.cw2-table th:first-child, .cw2-table td:first-child { text-align: left; }
+.cw2-table th { color: var(--ink-1); font-weight: 600; }
+.cw2-table > div { overflow-x: auto; }
+
+/* --- decisions --- */
+.cw2-decisions { list-style: none; counter-reset: d; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.cw2-decisions > li { counter-increment: d; border-radius: .8rem; background: var(--soft); }
+.cw2-decisions summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .9rem; padding: .9rem 1.1rem; border-radius: .8rem; }
+.cw2-decisions summary::-webkit-details-marker { display: none; }
+.cw2-decisions summary::before { content: counter(d); flex: none; width: 1.6rem; height: 1.6rem; border-radius: .5rem; display: grid; place-items: center; font-size: .82rem; font-weight: 700; background: var(--card-bg); color: var(--accent); }
+.cw2-decisions summary::after { content: ""; margin-left: auto; flex: none; width: .55rem; height: .55rem; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg) translateY(-2px); transition: transform .25s; }
+.cw2-decisions details[open] summary::after { transform: rotate(225deg) translate(-2px, 0); }
+.cw2-decisions .d-title { font-weight: 600; color: var(--ink-1); line-height: 1.45; }
+.cw2-decisions .d-tag { flex: none; font-size: .74rem; padding: .12rem .55rem; border-radius: 999px; background: var(--card-bg); color: var(--ink-2); }
+.cw2-decisions .d-body { padding: 0 1.1rem 1.1rem 3.6rem; color: var(--ink-2); line-height: 1.8; font-size: .94rem; }
+.cw2-decisions .d-body p { margin: .5rem 0 0; max-width: 40em; }
+@media (max-width: 640px) { .cw2-decisions .d-body { padding-left: 1.1rem; } .cw2-decisions .d-tag { display: none; } }
+.cw2-meters { display: flex; flex-direction: column; gap: .55rem; margin: .25rem 0 .75rem; }
+.cw2-meter { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: center; gap: .8rem; font-size: .84rem; }
+.cw2-meter .m-name { font-family: var(--mono); color: var(--ink-1); font-size: .8rem; }
+.cw2-meter .m-track { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.cw2-meter .m-fill { display: block; height: 100%; border-radius: 999px; background: var(--primary); width: 0; transition: width .9s cubic-bezier(.3,.7,.2,1); }
+.cw2-meter .m-val { color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 640px) { .cw2-meter { grid-template-columns: 1fr; gap: .3rem; } }
+
+
+/* link to the role-assignment page */
+.cw2-next { display: block; padding: 2.25rem clamp(1.25rem, 3.5vw, 3rem); transition: transform .4s var(--ease-out); }
+.cw2-next:hover { transform: translateY(-3px); }
+.nx-k { grid-row: span 2; font: 800 clamp(2.5rem, 5vw, 4rem)/1 var(--mono); color: transparent; -webkit-text-stroke: 1.5px var(--glow); }
+.nx-t { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -.025em; color: var(--s-1); }
+.nx-t::after { content: ""; display: inline-block; width: .55em; height: .55em; margin-left: .35em; border-top: .12em solid var(--glow); border-right: .12em solid var(--glow); transform: rotate(45deg) translate(-.1em, .05em); transition: transform .3s var(--ease-out); }
+.cw2-next:hover .nx-t::after { transform: rotate(45deg) translate(.08em, -.12em); }
+.nx-d { color: var(--s-2); line-height: 1.7; max-width: 40em; }
+
+/* tooltip */
+.cw2-tip { position: fixed; z-index: 100; pointer-events: none; padding: .5rem .7rem; border-radius: .6rem; background: var(--float-panel-bg); color: var(--deep-text); font-size: .8rem; line-height: 1.5; box-shadow: 0 6px 24px rgba(0,0,0,.14); max-width: 18rem; }
+html.dark .cw2-tip { color: rgba(255,255,255,.9); box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+.cw2-tip b { font-weight: 600; }
+.cw2-tip .t-row { display: flex; align-items: center; gap: .4rem; }
+.cw2-tip i { width: .6rem; height: .6rem; border-radius: 2px; display: inline-block; }
+.cw2-tip .t-sub { opacity: .7; font-size: .75rem; }
+
+
+/* ================= layout: full width, chapters, pinned pipeline ================= */
+/* this page takes the whole page width; the profile sidebar is hidden only while it is shown */
+body:has(#cw2-root) #sidebar { display: none; }
+#main-grid:has(#cw2-root) { grid-template-columns: minmax(0, 1fr); }
+main:has(#cw2-root) { grid-column: 1 / -1; overflow: clip; }
+.cw2 .cw2-card, .cw2 .cw2-stage { overflow: clip; }
+
+.cw2-hero { padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 2.5rem; }
+.cw2-title { font-size: clamp(2.3rem, 6.6vw, 6.25rem); margin: 3rem 0 2.5rem; }
+@media (min-width: 1024px) {
+  .cw2-hero-lead { margin-left: 42%; font-size: 1.15rem; }
+}
+
+.cw2-chapter { padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 3rem; }
+.cw2-chapter > .cw2-h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 1.5rem; scroll-margin-top: 6rem; }
+.cw2-lede { font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.6; font-weight: 600; letter-spacing: -.01em; color: var(--ink-1); max-width: 34em; margin: 0 0 1.75rem; }
+/* ---- kinetic type (after Codrops: ScrollBlurTypography, OnScrollTextHighlight, SlicedTextEffect, ScrambleText) ---- */
+/* lede: each glyph comes into focus as the paragraph is scrolled through */
+.scrub .w { display: inline; filter: blur(calc(var(--u, 0) * 9px)); opacity: calc(1 - var(--u, 0) * .82); will-change: filter, opacity; }
+/* key phrase: a block of the theme colour sweeps behind it, the text inverts as it passes */
+.hl { position: relative; z-index: 0; font-weight: 700; color: var(--ink-1); transition: color .25s .25s; }
+.hl::after { content: ""; position: absolute; z-index: -1; left: -.12em; right: -.12em; top: .05em; bottom: -.05em; background: var(--primary); border-radius: .15em; transform: scaleX(0); transform-origin: left center; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+.hl.on { color: var(--on-primary-ink); }
+.hl.on::after { transform: scaleX(1); }
+.hl:not(.on) { transition-delay: 0s; }
+/* chapter headings: three horizontal slices that slide apart and lock together on arrival */
+.slice { position: relative; }
+.slice .sl { display: block; }
+.slice .sl + .sl { position: absolute; inset: 0; }
+.slice .sl:nth-child(1) { clip-path: inset(0 0 66% 0); }
+.slice .sl:nth-child(2) { clip-path: inset(34% 0 33% 0); }
+.slice .sl:nth-child(3) { clip-path: inset(67% 0 0 0); }
+.slice .sl { transform: translateX(calc(var(--d, 0) * var(--k) * 1em)); will-change: transform; }
+.slice .sl:nth-child(1) { --k: -1.1; }
+.slice .sl:nth-child(2) { --k: .7; }
+.slice .sl:nth-child(3) { --k: -.35; }
+/* glyphs that scramble keep the width of the letter they stand for, so the line never reflows */
+.sc .ch { display: inline-block; text-align: center; white-space: pre; }
+.sc .ch.x { color: var(--primary); }
+.dc { font-variant-numeric: tabular-nums; }
+/* --- method: step selector --- */
+.mt { margin-top: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.mt-list { display: none; }
+.mt-panel { padding: 1.25rem 0; border-top: 1px solid var(--line-divider); }
+.mt-pn { display: block; font: 700 .8rem var(--mono); color: var(--accent); margin-bottom: .35rem; }
+.mt-pn small { font-size: inherit; color: var(--ink-3); font-weight: 400; }
+.mt-panel h4 { margin: 0 0 .4rem; font-size: 1.1rem; font-weight: 700; color: var(--ink-1); }
+.mt-panel p { margin: 0; color: var(--ink-2); line-height: 1.75; max-width: 36em; }
+.mt-ex { margin: .9rem 0 0; padding: .8rem 1rem; border-radius: .7rem; background: var(--soft); font: .8rem/1.7 var(--mono); color: var(--ink-1); white-space: pre-wrap; word-break: break-word; }
+@media (min-width: 900px) {
+  .mt { grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem; align-items: stretch; }
+  .mt-list { --row: 2.9rem; position: relative; display: block; list-style: none; margin: 0; padding: 0; }
+  .mt-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--soft-2); border-radius: 2px; }
+  .mt-rail i { position: absolute; left: 0; top: 0; width: 2px; height: var(--row); border-radius: 2px; background: var(--primary);
+    transform: translateY(calc(var(--i, 0) * var(--row))); transition: transform .55s cubic-bezier(.65, 0, .25, 1); }
+  .mt-tab { display: flex; align-items: center; gap: .9rem; width: 100%; height: var(--row); padding: 0 0 0 1.1rem; text-align: left; color: var(--ink-3); transition: color .3s; }
+  .mt-tab:hover { color: var(--ink-1); }
+  .mt-tab[aria-pressed="true"] { color: var(--ink-1); }
+  .mt-n { font: 600 .8rem var(--mono); width: 1.2rem; transition: color .3s; }
+  .mt-tab[aria-pressed="true"] .mt-n { color: var(--accent); }
+  .mt-t { font-size: .98rem; transition: transform .4s var(--ease-out); }
+  .mt-tab[aria-pressed="true"] .mt-t { font-weight: 600; transform: translateX(.2rem); }
+  .mt-stage { position: relative; display: grid; min-height: calc(7 * 2.9rem); }
+  .mt-panel { grid-area: 1 / 1; padding: 0; border: 0; opacity: 0; visibility: hidden;
+    transform: translateY(calc(var(--dir, 1) * 14px)); transition: opacity .35s ease, transform .55s var(--ease-out), visibility 0s .35s; }
+  .mt-panel.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .08s, transform .6s var(--ease-out) .08s, visibility 0s; }
+  .mt-pn { font: 800 clamp(3.5rem, 6vw, 5rem)/1 var(--mono); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--primary); margin-bottom: 1.25rem; }
+  .mt-pn small { font-size: .3em; letter-spacing: 0; -webkit-text-stroke: 0; color: var(--ink-3); margin-left: .4em; vertical-align: .9em; }
+  .mt-panel h4 { font-size: 1.45rem; letter-spacing: -.015em; margin-bottom: .6rem; }
+  .mt-panel p { font-size: 1.02rem; }
+  .mt-ex { margin-top: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw2 *, .cw2 *::before, .cw2 *::after { transition-duration: 0s !important; animation-duration: 0s !important; transition-delay: 0s !important; animation-delay: 0s !important; }
+}
+</style>
+
+<script is:inline define:vars={{ DATA: data }}>
+(() => {
+  const root = document.getElementById('cw2-root');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  const $ = (s, el = root) => el.querySelector(s);
+  const $$ = (s, el = root) => Array.from(el.querySelectorAll(s));
+  const tip = document.querySelector('.cw2-tip');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const lang = () => root.dataset.lang;
+  const T = (zh, en) => (lang() === 'zh' ? zh : en);
+  const alive = () => document.body.contains(root);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* ---------- language ---------- */
+  function setLang(l) {
+    root.dataset.lang = l;
+    try { localStorage.setItem('cw2-lang', l); } catch (e) {}
+    $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+    $$('option[data-zh]').forEach(o => { o.textContent = o.dataset[l]; });
+    renderLegends();
+    renderCharts();
+    if (typeof onScroll === 'function') onScroll();
+  }
+  $$('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  /* ---------- tooltip ---------- */
+  function showTip(html, x, y) {
+    tip.innerHTML = html; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    let left = x + 14, top = y + 14;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
+    if (top + r.height > window.innerHeight - 8) top = y - r.height - 14;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+  function bindTip(node, html) {
+    node.addEventListener('pointermove', e => showTip(html(), e.clientX, e.clientY));
+    node.addEventListener('pointerleave', hideTip);
+    node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); showTip(html(), r.left + r.width / 2, r.bottom); });
+    node.addEventListener('blur', hideTip);
+  }
+  const pct = (k, n) => (n ? Math.round((k / n) * 100) : 0);
+  const fmtPeriod = p => p.replace('-', '–').replace('2026–2028', T('2026 至今', '2026–'));
+
+  const CATS = [
+    { key: 'before', zh: 'before：测试先进入', en: 'before: test first' },
+    { key: 'same', zh: 'same：同一提交', en: 'same: same commit' },
+    { key: 'after', zh: 'after：代码先进入', en: 'after: code first' },
+    { key: 'untested', zh: '无配对测试', en: 'no paired test' },
+  ];
+  const WF = [
+    { key: 'svn', zh: 'SVN 导入', en: 'SVN import' },
+    { key: 'direct', zh: '直接提交', en: 'Direct' },
+    { key: 'squash', zh: 'PR squash', en: 'PR squash' },
+    { key: 'merge', zh: 'PR merge', en: 'PR merge' },
+  ];
+  function legend(node, items, dot) {
+    node.innerHTML = items.map(i => `<li><i class="${dot ? 'dot' : ''}" style="background:var(--c-${i.key})"></i>${T(i.zh, i.en)}</li>`).join('');
+  }
+  function renderLegends() {
+    const h = $('[data-legend="hero"]');
+    h.innerHTML = '';
+    legend(h, WF);
+    h.insertAdjacentHTML('beforeend', '<li class="sep" aria-hidden="true"></li>');
+    h.insertAdjacentHTML('beforeend', CATS.map(c => `<li><i class="dot" style="background:var(--c-${c.key})"></i>${c.key === 'untested' ? T('无测试', 'untested') : c.key}</li>`).join(''));
+  }
+
+  /* ---------- HERO: 24 years of commits ---------- */
+  const PROJ = ['commons-cli', 'commons-csv'];
+  const M0 = 2002 * 12, NM = 25 * 12;
+  const monthIdx = s => (+s.slice(0, 4)) * 12 + (+s.slice(5, 7) - 1) - M0;
+  const monthName = k => { const y = Math.floor((k + M0) / 12), m = (k + M0) % 12 + 1; return `${y}-${String(m).padStart(2, '0')}`; };
+  const hero = { built: false };
+  function buildHero() {
+    const svg = $('.hero-svg');
+    svg.innerHTML = '';
+    const X0 = 64, X1 = 992, mw = (X1 - X0) / NM;
+    const xOf = k => X0 + k * mw;
+    const BAR_H = 56, DOT = 6.2, ROWS = 8;
+    const maxN = Math.max(...PROJ.flatMap(p => DATA.monthly[p].map(r => r[1] + r[2] + r[3] + r[4])));
+    let y = 40;
+    const lanes = [];
+    const byMonth = {};
+    PROJ.forEach(p => {
+      const stacks = {};
+      const births = DATA.births.filter(b => b[0] === p && b[1]).map(b => {
+        const k = monthIdx(b[1]); const s = (stacks[k] = (stacks[k] || 0) + 1) - 1;
+        (byMonth[`${p}|${k}`] = byMonth[`${p}|${k}`] || []).push(b);
+        return { k, s, cat: b[2], name: b[3] };
+      });
+      const maxRows = Math.min(ROWS, Math.max(1, ...Object.values(stacks)));
+      const dotsH = maxRows * DOT + 8;
+      const yb = y + dotsH + BAR_H;
+      lanes.push({ p, births, yb });
+      y = yb + 34;
+    });
+    const H = y + 4;
+    svg.setAttribute('viewBox', `0 0 1000 ${H}`);
+    const axisY = H - 18;
+
+    // year grid
+    for (let yr = 2002; yr <= 2026; yr += 4) {
+      const x = xOf((yr - 2002) * 12);
+      el('line', { class: 'h-grid', x1: x, x2: x, y1: 26, y2: axisY - 14 }, svg);
+      el('text', { class: 'h-year', x, y: axisY, 'text-anchor': 'middle' }, svg).textContent = yr;
+    }
+    // annotations
+    const ann = [
+      { m: '2010-01', zh: 'src/java → src/main/java', en: 'src/java → src/main/java' },
+      { m: '2019-05', zh: '第一个 PR', en: 'first PR' },
+    ];
+    ann.forEach(a => {
+      const x = xOf(monthIdx(a.m)) + mw / 2;
+      el('line', { class: 'h-ann', x1: x, x2: x, y1: 14, y2: axisY - 14 }, svg);
+      el('text', { class: 'h-ann-t', x: x + 5, y: 12 }, svg).textContent = T(a.zh, a.en);
+    });
+
+    const reveal = el('g', {}, svg);
+    const clipId = 'cw2-hero-clip';
+    const defs = el('defs', {}, svg);
+    const clip = el('clipPath', { id: clipId }, defs);
+    const clipRect = el('rect', { x: 0, y: 0, width: 1000, height: H }, clip);
+    reveal.setAttribute('clip-path', `url(#${clipId})`);
+
+    const keys = ['svn', 'direct', 'squash', 'merge'];
+    lanes.forEach(L => {
+      el('text', { class: 'h-lane', x: 0, y: L.yb - 4 }, svg).textContent = L.p.replace('commons-', '');
+      el('line', { class: 'h-base', x1: X0, x2: X1, y1: L.yb + .5, y2: L.yb + .5 }, svg);
+      DATA.monthly[L.p].forEach(r => {
+        const k = monthIdx(r[0]);
+        let acc = 0;
+        keys.forEach((key, j) => {
+          const n = r[j + 1]; if (!n) return;
+          const h = Math.max(1.4, (n / maxN) * BAR_H);
+          el('rect', { x: xOf(k) + .3, y: L.yb - acc - h, width: Math.max(1, mw - .6), height: h, fill: `var(--c-${key})` }, reveal);
+          acc += h;
+        });
+      });
+      L.births.forEach(b => {
+        const col = Math.floor(b.s / ROWS), row = b.s % ROWS;
+        el('circle', { class: 'h-dot', cx: xOf(b.k) + mw / 2 + col * DOT, cy: L.yb - BAR_H - 6 - row * DOT, r: 2.7, fill: `var(--c-${b.cat})` }, reveal);
+      });
+    });
+
+    // crosshair + hit area
+    const cross = el('line', { class: 'h-cross', x1: 0, x2: 0, y1: 22, y2: axisY - 14, visibility: 'hidden' }, svg);
+    const hit = el('rect', { class: 'h-hit', x: X0, y: 20, width: X1 - X0, height: axisY - 34 }, svg);
+    const lookup = {};
+    PROJ.forEach(p => DATA.monthly[p].forEach(r => { lookup[`${p}|${monthIdx(r[0])}`] = r; }));
+    hit.addEventListener('pointermove', e => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const k = Math.max(0, Math.min(NM - 1, Math.floor((loc.x - X0) / mw)));
+      const x = xOf(k) + mw / 2;
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+      let html = `<b>${monthName(k)}</b>`;
+      PROJ.forEach(p => {
+        const r = lookup[`${p}|${k}`];
+        const n = r ? r[1] + r[2] + r[3] + r[4] : 0;
+        html += `<div class="t-row" style="margin-top:.25rem"><b>${p.replace('commons-', '')}</b>&nbsp;${n} ${T('个提交', n === 1 ? 'commit' : 'commits')}</div>`;
+        if (r) html += `<div class="t-sub">${WF.filter((w, j) => r[j + 1]).map(w => `${T(w.zh, w.en)} ${r[WF.indexOf(w) + 1]}`).join(T('，', ', '))}</div>`;
+        const b = byMonth[`${p}|${k}`];
+        if (b) html += `<div class="t-sub">${T(`新建类 ${b.length}：`, `Classes created (${b.length}): `)}${b.slice(0, 6).map(x => esc(x[3])).join(', ')}${b.length > 6 ? '…' : ''}</div>`;
+      });
+      showTip(html, e.clientX, e.clientY);
+    });
+    hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+
+    hero.svg = svg; hero.clipRect = clipRect; hero.X0 = X0; hero.X1 = X1; hero.mw = mw; hero.axisY = axisY;
+  }
+  function sweepHero() {
+    const heroEl = $('.cw2-hero');
+    const { svg, clipRect, X0, X1, axisY } = hero;
+    if (reduced) { heroEl.classList.remove('pre'); return; }
+    clipRect.setAttribute('width', X0);
+    const head = el('line', { class: 'h-head', x1: X0, x2: X0, y1: 20, y2: axisY - 14 }, svg);
+    const headT = el('text', { class: 'h-head-t', x: X0 + 6, y: axisY - 20 }, svg);
+    requestAnimationFrame(() => heroEl.classList.remove('pre'));
+    titleIntro();
+    const dur = 2600, t0 = performance.now() + 350;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    function frame(now) {
+      if (!alive()) return;
+      const t = Math.max(0, Math.min(1, (now - t0) / dur));
+      const x = X0 + (X1 - X0) * ease(t);
+      clipRect.setAttribute('width', x);
+      head.setAttribute('x1', x); head.setAttribute('x2', x);
+      headT.setAttribute('x', Math.min(x + 6, X1 - 44));
+      headT.textContent = 2002 + Math.min(24, Math.floor(((x - X0) / (X1 - X0)) * 25));
+      if (t < 1) requestAnimationFrame(frame);
+      else { head.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }); headT.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }); setTimeout(() => { head.remove(); headT.remove(); }, 520); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- order explainer ---------- */
+  const graph = $('.cw2-graph');
+  const verdict = $('.cw2-verdict');
+  const chip = $('.cw2-chip');
+  const CAT_OF = { 'test-first': 'before', 'code-first': 'after', squash: 'same' };
+  function setMode(m) {
+    graph.dataset.mode = m; verdict.dataset.mode = m; chip.dataset.cat = CAT_OF[m];
+    $('.v-word', chip).textContent = CAT_OF[m];
+    $$('.cw2-graph-wrap > .cw2-seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
+    const sc = $('.cw2-graph-scroll');
+    if (sc.scrollWidth > sc.clientWidth + 4) sc.scrollTo({ left: m === 'squash' ? sc.scrollWidth : 0, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  $$('.cw2-graph-wrap > .cw2-seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  function arrowKeys(group, pick) {
+    group.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const btns = $$('button', group);
+      const i = btns.findIndex(b => b.getAttribute('aria-checked') === 'true');
+      const n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
+      pick(n); n.focus();
+    });
+  }
+  arrowKeys($('.cw2-graph-wrap > .cw2-seg'), b => setMode(b.dataset.mode));
+  setMode('test-first');
+
+  /* ---------- interpretation matrix ---------- */
+  const mx = { rise: 'yes', persist: 'no' };
+  function renderMx() {
+    $$('.mx-seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === mx[g.dataset.q]))));
+    $('.mx-q[data-dep]').dataset.off = String(mx.rise === 'no');
+    const out = mx.rise === 'no' ? 'none' : mx.persist === 'yes' ? 'persist' : 'vanish';
+    $$('.mx-a').forEach(a => a.classList.toggle('on', a.dataset.out === out));
+  }
+  $$('.mx-seg').forEach(g => {
+    $$('button', g).forEach(b => b.addEventListener('click', () => { mx[g.dataset.q] = b.dataset.v; renderMx(); }));
+    arrowKeys(g, b => { mx[g.dataset.q] = b.dataset.v; renderMx(); });
+  });
+  renderMx();
+
+  /* ---------- scroll-driven pieces: pinned pipeline, scrubbed statements, chapter nav ---------- */
+  /* method: step selector */
+  const mtTabs = $$('.mt-tab');
+  const mtPanels = $$('.mt-panel');
+  const mtList = $('.mt-list');
+  let mtCur = 0, hoverT;
+  function mtGo(i) {
+    if (i === mtCur) return;
+    const dir = i > mtCur ? 1 : -1;
+    mtPanels.forEach(pn => pn.style.setProperty('--dir', String(dir)));
+    mtCur = i;
+    mtList.style.setProperty('--i', String(i));
+    mtTabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+    mtPanels.forEach((pn, k) => pn.classList.toggle('on', k === i));
+  }
+  mtTabs.forEach((t, i) => {
+    t.addEventListener('click', () => mtGo(i));
+    t.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(hoverT); hoverT = setTimeout(() => mtGo(i), 90); });
+    t.addEventListener('pointerleave', () => clearTimeout(hoverT));
+    t.addEventListener('keydown', e => {
+      const k = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!k) return; e.preventDefault();
+      const n = (i + k + mtTabs.length) % mtTabs.length; mtTabs[n].focus(); mtGo(n);
+    });
+  });
+  // split statements into words (latin) or characters (CJK) so they can light up as you read
+  $$('.scrub .l-zh, .scrub .l-en').forEach(span => {
+    const isZh = span.classList.contains('l-zh');
+    const walker = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const parts = isZh ? Array.from(n.textContent) : n.textContent.split(/(\s+)/).flatMap(t => /^\s+$/.test(t) ? [t] : Array.from(t));
+      const frag = document.createDocumentFragment();
+      parts.forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = t; frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    });
+  });
+  const scrubs = $$('.scrub');
+
+  /* ---- sliced headings: duplicate into three clipped slices ---- */
+  $$('.slice').forEach(h => {
+    const inner = h.innerHTML;
+    const mk = hidden => { const sp = document.createElement('span'); sp.className = 'sl'; if (hidden) sp.setAttribute('aria-hidden', 'true'); sp.innerHTML = inner; return sp; };
+    h.textContent = ''; h.append(mk(false), mk(true), mk(true));
+  });
+  const slices = $$('.slice');
+
+  /* ---- scramble: hash characters stand in for letters ---- */
+  const HEX = '0123456789abcdef';
+  const rndHex = () => HEX[(Math.random() * 16) | 0];
+  function splitChars(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const out = [];
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      Array.from(n.textContent).forEach(c => {
+        const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; sp.dataset.c = c;
+        frag.appendChild(sp); if (c.trim()) out.push(sp);
+      });
+      n.replaceWith(frag);
+    });
+    return out;
+  }
+  const titleChars = $$('.cw2-title .sc').flatMap(splitChars);
+  function lockWidths(chars) { chars.forEach(c => { c.style.width = ''; }); chars.forEach(c => { c.style.width = `${c.getBoundingClientRect().width}px`; }); }
+  function show(c, scrambled) { const t = scrambled ? rndHex() : c.dataset.c; if (c.textContent !== t) c.textContent = t; c.classList.toggle('x', scrambled); }
+  // decode: every glyph cycles through hash characters, then lands, left to right
+  function decode(chars, dur = 900, spread = 600) {
+    if (reduced) { chars.forEach(c => show(c, false)); return Promise.resolve(); }
+    const t0 = performance.now();
+    const ends = chars.map((c, i) => dur + (i / Math.max(1, chars.length - 1)) * spread);
+    return new Promise(res => {
+      (function tick(now) {
+        if (!alive()) return res();
+        let left = 0;
+        chars.forEach((c, i) => { const done = now - t0 >= ends[i]; show(c, !done); if (!done) left++; });
+        if (left) requestAnimationFrame(tick); else res();
+      })(t0);
+    });
+  }
+  /* ---- highlight sweep and figure decode, replayed each time they enter ---- */
+  const decodeEls = $$('.dc');
+  const decodeChars = new Map(decodeEls.map(el => [el, splitChars(el)]));
+  const kio = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+    const el = en.target;
+    if (el.classList.contains('hl')) { el.classList.toggle('on', en.isIntersecting); return; }
+    if (en.isIntersecting && !el.dataset.busy) {
+      const chars = decodeChars.get(el).filter(c => c.offsetParent);
+      lockWidths(chars); el.dataset.busy = '1';
+      decode(chars, 500, 500).then(() => { delete el.dataset.busy; });
+    }
+  }), { rootMargin: '0px 0px -18% 0px', threshold: 1 }) : null;
+  if (kio) [...$$('.hl'), ...decodeEls].forEach(el => kio.observe(el));
+  else $$('.hl').forEach(el => el.classList.add('on'));
+
+  function titleIntro() {
+    const go = () => { lockWidths(titleChars); titleChars.forEach(c => show(c, true)); decode(titleChars, 650, 900); };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  }
+  let resizeLock;
+  window.addEventListener('resize', () => { clearTimeout(resizeLock); resizeLock = setTimeout(() => { if (!alive()) return; titleChars.forEach(c => show(c, false)); lockWidths(titleChars); }, 200); });
+
+  let queued = false;
+  function updateScroll() {
+    queued = false;
+    if (!alive()) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); return; }
+    const vh = window.innerHeight;
+    scrubs.forEach(sc => {
+      const r = sc.getBoundingClientRect();
+      // starts when the paragraph enters at the bottom, finishes when it reaches the upper middle
+      const p = reduced ? 1 : Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.55)));
+      if (sc._p === p && sc._l === lang()) return;
+      sc._p = p; sc._l = lang();
+      const ws = sc.querySelectorAll(`.l-${lang()} .w`);
+      const n = ws.length, spread = 1.4;
+      ws.forEach((w, i) => {
+        const u = 1 - Math.max(0, Math.min(1, p * (1 + spread) - (i / n) * spread));
+        w.style.setProperty('--u', u.toFixed(3));
+      });
+    });
+    slices.forEach(h => {
+      const r = h.getBoundingClientRect();
+      // slices are apart while the heading is low in the viewport and lock together by the upper third
+      const p = reduced ? 1 : Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.6)));
+      const e = 1 - Math.pow(1 - p, 3);
+      h.style.setProperty('--d', (1 - e).toFixed(4));
+    });
+    $$('.ch-nav').forEach(nav => {
+      const links = $$('a', nav);
+      let cur = links[0];
+      links.forEach(a => { a.classList.remove('on'); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < vh * 0.4) cur = a; });
+      cur.classList.add('on');
+    });
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(updateScroll); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateScroll();
+
+
+  /* ---------- charts reveal once on entry ---------- */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const f = en.target; f.classList.add('reveal'); io.unobserve(f);
+    setTimeout(() => f.classList.add('settled'), 1500);
+  }), { threshold: .25 }) : null;
+  $$('.cw2-fig').forEach(f => { if (io && !reduced) io.observe(f); else f.classList.add('reveal', 'settled'); });
+
+  /* ---------- chart 1: categories ---------- */
+  function table(node, head, rows) {
+    node.innerHTML = `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
+      rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function renderCats() {
+    legend($('[data-legend="cats"]'), CATS);
+    const host = $('[data-chart="cats"]');
+    host.innerHTML = '';
+    PROJ.forEach(p => {
+      const c = DATA.cats[p]; const n = CATS.reduce((s, k) => s + (c[k.key] || 0), 0);
+      const row = document.createElement('div'); row.className = 'sb-row';
+      row.innerHTML = `<div class="sb-label"><b>${p}</b>${T(`${n} 个类`, `${n} classes`)}</div><div class="sb-bar" role="img" aria-label="${p}: ${CATS.map(k => `${k.key} ${c[k.key] || 0}`).join(', ')}"></div>`;
+      const bar = $('.sb-bar', row);
+      CATS.forEach(k => {
+        const v = c[k.key] || 0; if (!v) return;
+        const part = document.createElement('span');
+        part.className = 'sb-part'; part.dataset.cat = k.key; part.tabIndex = 0;
+        part.style.flex = `${v} 1 0`; part.style.background = `var(--c-${k.key})`;
+        part.textContent = `${pct(v, n)}%`;
+        bindTip(part, () => `<div class="t-row"><i style="background:var(--c-${k.key})"></i><b>${T(k.zh, k.en)}</b></div>${p}: ${v} / ${n} (${pct(v, n)}%)`);
+        bar.appendChild(part);
+      });
+      host.appendChild(row);
+      requestAnimationFrame(() => $$('.sb-part', row).forEach(s => { if (s.scrollWidth > s.clientWidth || s.clientWidth < 38) s.textContent = ''; }));
+    });
+    table($('[data-table="cats"]'), [T('项目', 'Project'), 'before', 'same', 'after', T('无测试', 'untested'), 'n'],
+      PROJ.map(p => { const c = DATA.cats[p]; const n = CATS.reduce((s, k) => s + (c[k.key] || 0), 0); return [p, c.before || 0, c.same || 0, c.after || 0, c.untested || 0, n]; }));
+  }
+
+  /* ---------- chart 2: rename flips ---------- */
+  function renderFlips() {
+    const host = $('[data-chart="flips"]');
+    host.innerHTML = '';
+    let last = null;
+    DATA.flips.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'hb-row' + (f.n < 5 ? ' low' : '') + (last && last !== f.project ? ' gap-top' : '');
+      last = f.project;
+      const share = pct(f.flip, f.n);
+      row.innerHTML = `<div class="hb-label"><b>${f.project.replace('commons-', '')}</b> ${fmtPeriod(f.period)}</div>
+        <div class="hb-track"><span class="hb-bar" style="width:${Math.max(share, 0.4)}%"></span><span class="hb-val"></span></div>`;
+      $('.hb-val', row).textContent = T(`${share}%（${f.flip}/${f.n}）`, `${share}% (${f.flip}/${f.n})`);
+      row.tabIndex = 0;
+      bindTip(row, () => `<b>${f.project} ${fmtPeriod(f.period)}</b><br>${T(`${f.n} 对里有 ${f.flip} 对换了类别`, `${f.flip} of ${f.n} pairs change category`)}${f.n < 5 ? `<br>${T('样本太小，仅供参考', 'Too few pairs to read much into')}` : ''}`);
+      host.appendChild(row);
+    });
+    table($('[data-table="flips"]'), [T('项目', 'Project'), T('时期', 'Period'), T('换类别', 'Changed'), 'n', '%'],
+      DATA.flips.map(f => [f.project, fmtPeriod(f.period), f.flip, f.n, pct(f.flip, f.n) + '%']));
+  }
+
+  /* ---------- chart 3: workflow small multiples ---------- */
+  const labelKey = l => (l === 'pr_squash' ? 'squash' : l === 'pr_merge' ? 'merge' : l);
+  function roundTop(x, y, w, h, r) {
+    r = Math.min(r, h, w / 2);
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  }
+  function renderWF() {
+    legend($('[data-legend="wf"]'), WF);
+    const noBots = $('[data-toggle="bots"]').checked;
+    const periods = [...new Set(DATA.workflow.map(w => w.period))].sort();
+    const agg = {};
+    DATA.workflow.forEach(w => {
+      if (noBots && w.bot) return;
+      const k = `${w.project}|${w.period}`;
+      agg[k] = agg[k] || { svn: 0, direct: 0, squash: 0, merge: 0 };
+      agg[k][labelKey(w.label)] += w.n;
+    });
+    const totals = Object.values(agg).map(o => o.svn + o.direct + o.squash + o.merge);
+    const rawMax = Math.max(...totals);
+    const step = rawMax > 800 ? 300 : rawMax > 400 ? 200 : 100;
+    const yMax = Math.ceil(rawMax / step) * step;
+    const W = 420, H = 230, m = { l: 34, r: 4, t: 10, b: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const slot = iw / periods.length, bw = Math.min(24, slot * 0.62);
+    const y = v => m.t + ih - (v / yMax) * ih;
+    const host = $('[data-chart="wf"]');
+    host.innerHTML = '';
+    PROJ.forEach(p => {
+      const panel = document.createElement('div'); panel.className = 'wf-panel';
+      panel.innerHTML = `<h3>${p}</h3>`;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p} commits per period by workflow label` });
+      for (let v = 0; v <= yMax; v += step) {
+        el('line', { class: v === 0 ? 'base' : 'grid', x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, svg);
+        el('text', { class: 'tick', x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, svg).textContent = v.toLocaleString('en');
+      }
+      periods.forEach((per, i) => {
+        const cx = m.l + slot * i + slot / 2;
+        el('text', { class: 'tick', x: cx, y: H - m.b + 15, 'text-anchor': 'middle' }, svg).textContent = per === '2026-2028' ? '2026–' : `${per.slice(2, 4)}–${per.slice(7, 9)}`;
+        const o = agg[`${p}|${per}`]; if (!o) return;
+        const g = el('g', { class: 'col', tabindex: '0' }, svg);
+        g.style.animationDelay = `${i * 0.05}s`;
+        let acc = 0;
+        const keys = WF.map(w => w.key).filter(k => o[k] > 0);
+        keys.forEach((k, j) => {
+          const v = o[k]; const top = y(acc + v); const bottom = y(acc);
+          const h = Math.max(bottom - top - (j > 0 ? 2 : 0), 0.5);
+          const yy = bottom - (j > 0 ? 2 : 0) - h;
+          const isTop = j === keys.length - 1;
+          el(isTop ? 'path' : 'rect', isTop
+            ? { class: 'seg', d: roundTop(cx - bw / 2, yy, bw, h, 4), fill: `var(--c-${k})` }
+            : { class: 'seg', x: cx - bw / 2, y: yy, width: bw, height: h, fill: `var(--c-${k})` }, g);
+          acc += v;
+        });
+        el('rect', { class: 'hit', x: cx - slot / 2, y: m.t, width: slot, height: ih }, g);
+        const total = keys.reduce((s, k) => s + o[k], 0);
+        bindTip(g, () => `<b>${p} ${fmtPeriod(per)}</b><br>${WF.filter(w => o[w.key] > 0).reverse().map(w =>
+          `<div class="t-row"><i style="background:var(--c-${w.key})"></i>${T(w.zh, w.en)}: ${o[w.key]}</div>`).join('')}${T('合计', 'Total')}: ${total}`);
+      });
+      panel.appendChild(svg);
+      host.appendChild(panel);
+    });
+    const rows = [];
+    PROJ.forEach(p => periods.forEach(per => { const o = agg[`${p}|${per}`]; if (o) rows.push([p, fmtPeriod(per), o.svn, o.direct, o.squash, o.merge]); }));
+    table($('[data-table="wf"]'), [T('项目', 'Project'), T('时期', 'Period'), 'SVN', T('直接', 'Direct'), 'squash', 'merge'], rows);
+  }
+  $('[data-toggle="bots"]').addEventListener('change', renderWF);
+
+  function renderCharts() {
+    renderCats(); renderFlips(); renderWF();
+    // the hero carries translated annotations; rebuild it without replaying the sweep
+    if (hero.built) buildHero();
+  }
+
+  $$('.cw2-decisions details').forEach(d => d.addEventListener('toggle', () => {
+    $$('.cw2-meter', d).forEach(mt => { $('.m-fill', mt).style.width = d.open ? `${(mt.dataset.alive / mt.dataset.ever) * 100}%` : '0'; });
+  }));
+
+  /* ---------- init ---------- */
+  let initial = 'zh';
+  try { initial = localStorage.getItem('cw2-lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'); } catch (e) {}
+  if (!reduced) $('.cw2-hero').classList.add('pre');
+  setLang(initial);
+  buildHero(); hero.built = true;
+  sweepHero();
+
+  let resizeT;
+  window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (alive()) renderCats(); }, 150); });
+})();
+</script>
+</MainGridLayout>

@@ -1,0 +1,12 @@
+---
+// Bilingual text: both languages are rendered; the page root's data-lang decides which shows.
+interface Props {
+  zh: string
+  en: string
+  html?: boolean
+}
+const { zh, en, html = false } = Astro.props
+---
+{html
+  ? <><span class="l-zh" set:html={zh} /><span class="l-en" lang="en" set:html={en} /></>
+  : <><span class="l-zh">{zh}</span><span class="l-en" lang="en">{en}</span></>}
