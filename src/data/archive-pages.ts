@@ -7,11 +7,4 @@ export interface ArchivePage {
   category?: string
 }
 
-export const archivePages: ArchivePage[] = [
-  {
-    title: 'Test–Production Creation Order over Two Decades of Apache Commons',
-    published: new Date('2026-12-05'),
-    url: '/comp0104-cw2/',
-    tags: ['Research'],
-  },
-]
+export const archivePages: ArchivePage[] = []
