@@ -301,21 +301,11 @@ onMount(() => {
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
   }
+  /* Same left edge as the page's own headings, like "About" above it. */
   h2 {
-    position: relative;
     font-size: 1.5rem;
     line-height: 2rem;
     font-weight: 700;
-  }
-  h2::before {
-    content: '';
-    position: absolute;
-    left: -1rem;
-    top: 0.5rem;
-    width: 0.25rem;
-    height: 1.05rem;
-    border-radius: 0.375rem;
-    background: var(--primary);
   }
   .intro, .status { color: var(--ink-soft); font-size: 0.875rem; line-height: 1.5rem; }
   .check { display: flex; flex-direction: row-reverse; align-items: center; gap: 0.875rem; }
