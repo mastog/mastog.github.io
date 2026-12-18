@@ -1,0 +1,2097 @@
+{
+  "steamid": "76561198351380834",
+  "checkedAt": "2026-12-18T01:42:06.791Z",
+  "games": [
+    {
+      "appid": 2753900,
+      "name": "王之凝视 (The King is Watching)",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2753900/756df6ea085dffe2a9f953c93c18aa95b4d98b97/library_capsule_schinese.jpg?t=1797259168",
+      "completedAt": 1797218982,
+      "rarest": {
+        "name": "听从顾问之言",
+        "percent": 0.1
+      },
+      "state": "2718821619-55-0-1-2",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 50,
+          "done": 50,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "《列王之冠》成就",
+          "dlc": 3951490,
+          "total": 3,
+          "done": 3,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 2,
+          "name": "《传说之冠》成就",
+          "dlc": 5603320,
+          "total": 3,
+          "done": 2,
+          "completed": false,
+          "owned": true,
+          "since": "2026-12-09",
+          "missing": [
+            {
+              "name": "一统之冠",
+              "desc": "使用秦始皇在威胁等级10的游戏中获得胜利",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2753900/37ceda01b970420320fede7a2f72aa664baea979.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "appid": 2333000,
+      "name": "银松镇",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2333000/61c8b99cfc3cbe405acb75a85d4d096bbc833df6/library_capsule_schinese.jpg?t=1793974979",
+      "completedAt": 1795992332,
+      "rarest": {
+        "name": "行走的储藏箱 ",
+        "percent": 20.7
+      },
+      "state": "877310804-23-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 23,
+          "done": 23,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2784470,
+      "name": "九王 9 Kings",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2784470/96e3aacc149a4373f26401ec718acaf1143e24ba/library_capsule_schinese.jpg?t=1797516355",
+      "completedAt": 1795690112,
+      "rarest": {
+        "name": "伙伴同盟",
+        "percent": 0.6
+      },
+      "state": "1096992281-99-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 99,
+          "done": 99,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 4115450,
+      "name": "影之刃零",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/b42db0199ac5f681ea604e8a2abd62253debae38/library_capsule_schinese.jpg?t=1793261976",
+      "completedAt": 1795672118,
+      "rarest": {
+        "name": "逆天改命",
+        "percent": 16.8
+      },
+      "state": "1987164046-66-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 66,
+          "done": 66,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1569580,
+      "name": "蓝途王子",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1569580/library_600x900.jpg?t=1794319403",
+      "completedAt": 1792719079,
+      "rarest": {
+        "name": "Trophy of Trophies",
+        "percent": 0.9
+      },
+      "state": "1987164046-16-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 16,
+          "done": 16,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2863680,
+      "name": "归零巡礼：亡谍镇魂曲",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2863680/a307ab74f665c64fc9c91eb775d318822e2b1d52/library_capsule_schinese.jpg?t=1797330564",
+      "completedAt": 1791245986,
+      "rarest": {
+        "name": "自我湮灭",
+        "percent": 0.3
+      },
+      "state": "692271443-61-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 61,
+          "done": 61,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3948120,
+      "name": "刮个爽",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3948120/7a03ef62d07b73fe5821ce71ae28d441fa2c59f1/library_capsule_schinese.jpg?t=1794326919",
+      "completedAt": 1791150119,
+      "rarest": {
+        "name": "戒赌",
+        "percent": 4.4
+      },
+      "state": "4010685501-38-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 38,
+          "done": 38,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 4001890,
+      "name": "渔力全开",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4001890/280684ffc5f512083f4e81a551df2b9ae3ff71db/library_capsule.jpg?t=1797504747",
+      "completedAt": 1790704230,
+      "rarest": {
+        "name": "白豆子",
+        "percent": 3.2
+      },
+      "state": "3356797492-31-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 31,
+          "done": 31,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3070070,
+      "name": "TCG卡牌店模拟器",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3070070/0241d5b41a17ede02c1bc07ef324c6cee5f5b283/library_capsule.jpg?t=1793152078",
+      "completedAt": 1790026606,
+      "rarest": {
+        "name": "TCG 街机模式",
+        "percent": 0.3
+      },
+      "state": "2268056439-50-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 50,
+          "done": 50,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 4197610,
+      "name": "图书管理员：整理魔法图书馆吧！",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4197610/4a1e8d570aeb5ad36cd9da0bf6f5bfb48e7ca0af/library_capsule.jpg?t=1796282651",
+      "completedAt": 1789577922,
+      "rarest": {
+        "name": "无魔法主义者",
+        "percent": 12.3
+      },
+      "state": "2268056439-12-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 12,
+          "done": 12,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1868140,
+      "name": "潜水员戴夫 DAVE THE DIVER",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1868140/library_600x900.jpg?t=1791478061",
+      "completedAt": 1788084949,
+      "rarest": {
+        "name": "GYAO大师",
+        "percent": 3.7
+      },
+      "state": "817900339-56-0-1",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 43,
+          "done": 43,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "丛林",
+          "dlc": 4394810,
+          "total": 13,
+          "done": 13,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3936730,
+      "name": "星尘轨迹：魔女之愿",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3936730/0a0d30ba2833d61824c04e94a93fc71d20266498/library_capsule_schinese.jpg?t=1794469439",
+      "completedAt": 1787081906,
+      "rarest": {
+        "name": "星光雕刻家",
+        "percent": 3.5
+      },
+      "state": "1062062761-21-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 21,
+          "done": 21,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2285550,
+      "name": "多洛可小镇",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2285550/5d58737c05ce0dafaf167af6387ca3c4bde49445/library_capsule_schinese.jpg?t=1794673608",
+      "completedAt": 1786615002,
+      "rarest": {
+        "name": "生命密码",
+        "percent": 1.9
+      },
+      "state": "3792589220-80-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 80,
+          "done": 80,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 501300,
+      "name": "What Remains of Edith Finch",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/library_600x900.jpg?t=1785424558",
+      "completedAt": 1784546737,
+      "rarest": {
+        "name": "让他唱完",
+        "percent": 12.7
+      },
+      "state": "1987164046-9-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 9,
+          "done": 9,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3180070,
+      "name": "寻找伪人",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3180070/64065cd54b8a86926f723578d6b3db40813070ce/library_600x900_schinese.jpg?t=1797526978",
+      "completedAt": 1782722359,
+      "rarest": {
+        "name": "站起来走一走",
+        "percent": 1.2
+      },
+      "state": "3541711959-60-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 65,
+          "done": 60,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": [
+            {
+              "name": "一栋没有未来的房子",
+              "desc": "",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/5c379714d7167b644c9ecbf5a9913701b7de4487.jpg"
+            },
+            {
+              "name": "永远别离开你爱的人",
+              "desc": "",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/0f72921c528d84f70c0feb0a9c65a614a99cb17c.jpg"
+            },
+            {
+              "name": "虚无",
+              "desc": "",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/08bf14c30247036a4f06525973960dfc510a1073.jpg"
+            },
+            {
+              "name": "获胜者是……",
+              "desc": "获得电视问答节目的冠军",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/2cc1bf52de0746ba0cb2cc62a417ed360f2eaf0f.jpg"
+            },
+            {
+              "name": "私酿酒",
+              "desc": "酿造一批巧夺天工的私酒",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/90d88bd1234c5d8b180361b0277a56167c69fa98.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "appid": 3280350,
+      "name": "死亡搁浅2",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3280350/9b523fd411eeaefe80f238489745325a1cd2317f/library_capsule.jpg?t=1774022345",
+      "completedAt": 1781797010,
+      "rarest": {
+        "name": "自由之人：人类的救星",
+        "percent": 6
+      },
+      "state": "2586198384-55-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 55,
+          "done": 55,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2582320,
+      "name": "Mixtape",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2582320/a392d647446fb58123fb1e1651c7fa7ab234e2ee/library_600x900.jpg?t=1795123278",
+      "completedAt": 1779640897,
+      "rarest": {
+        "name": "翻箱倒柜",
+        "percent": 5.5
+      },
+      "state": "1618953332-26-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 26,
+          "done": 26,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3009310,
+      "name": "弈战征途",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3009310/d2a2a9e8f8f93fe5318410bdf8b7d1d70e6b8da8/library_capsule_schinese.jpg?t=1794976500",
+      "completedAt": 1778941169,
+      "rarest": {
+        "name": "重质不重量",
+        "percent": 2.6
+      },
+      "state": "1096992281-29-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 29,
+          "done": 29,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2721890,
+      "name": "Öoo",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2721890/c43f79bcf22a0cdcf3f0fbaab3852a9adff8131e/library_600x900.jpg?t=1794537480",
+      "completedAt": 1778387959,
+      "rarest": {
+        "name": "End",
+        "percent": 71.6
+      },
+      "state": "1987164046-12-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 12,
+          "done": 12,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3117820,
+      "name": "苏丹的游戏",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3117820/library_600x900_schinese.jpg?t=1794301529",
+      "completedAt": 1777848149,
+      "rarest": {
+        "name": "知识",
+        "percent": 0.3
+      },
+      "state": "3457398352-15-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 15,
+          "done": 15,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 653530,
+      "name": "Return of the Obra Dinn",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/653530/library_600x900.jpg?t=1686697594",
+      "completedAt": 1768459412,
+      "rarest": {
+        "name": "船长干的",
+        "percent": 7.1
+      },
+      "state": "1987164046-16-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 16,
+          "done": 16,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3548580,
+      "name": "放松时光：与你共享Lo-Fi故事",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3548580/1b5ad8544076c2db8ba8810f79737575fef28191/library_capsule_schinese.jpg?t=1797510915",
+      "completedAt": 1768398823,
+      "rarest": {
+        "name": "创作纪念日。",
+        "percent": 8.5
+      },
+      "state": "140426046-23-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 23,
+          "done": 23,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2756920,
+      "name": "Keep Driving",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2756920/library_600x900.jpg?t=1779368217",
+      "completedAt": 1767986130,
+      "rarest": {
+        "name": "你吃蛋不？",
+        "percent": 4.9
+      },
+      "state": "3457398352-17-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 17,
+          "done": 17,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1562700,
+      "name": "闪避刺客",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1562700/library_600x900_schinese.jpg?t=1764564242",
+      "completedAt": 1767177162,
+      "rarest": {
+        "name": "国家官方认证的人形武器",
+        "percent": 2.7
+      },
+      "state": "140426046-21-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 21,
+          "done": 21,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2185060,
+      "name": "双点博物馆",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2185060/library_600x900_schinese.jpg?t=1797527265",
+      "completedAt": 1764265528,
+      "rarest": {
+        "name": "游乐博物馆",
+        "percent": 1
+      },
+      "state": "1273095230-54-0-1-2-3-4",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 43,
+          "done": 43,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "失落游乐园",
+          "dlc": 4511680,
+          "total": 3,
+          "done": 3,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 2,
+          "name": "艺想天开",
+          "dlc": 4114070,
+          "total": 3,
+          "done": 3,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 3,
+          "name": "百兽博物馆",
+          "dlc": 3804850,
+          "total": 2,
+          "done": 2,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 4,
+          "name": "奇幻珍宝",
+          "dlc": 3592600,
+          "total": 3,
+          "done": 3,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1030300,
+      "name": "Hollow Knight: Silksong",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030300/5a63944159e3d0bf21246b87faaaf87bed08ce36/library_capsule.jpg?t=1797001238",
+      "completedAt": 1762955139,
+      "rarest": {
+        "name": "钢铁之心",
+        "percent": 3.2
+      },
+      "state": "3179321428-53-0-1",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 52,
+          "done": 52,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "悲恸之海",
+          "dlc": null,
+          "total": 4,
+          "done": 1,
+          "completed": false,
+          "owned": true,
+          "since": null,
+          "missing": [
+            {
+              "name": "掠夺者",
+              "desc": "击败蓝血船长",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1030300/875e5dacb9602541bc09f8e812745addf3ccde8e.jpg"
+            },
+            {
+              "name": "海渊的女儿",
+              "desc": "",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1030300/bf761d2d8c6e9a010ff304c5aba16d34e3243a81.jpg"
+            },
+            {
+              "name": "捕捞者",
+              "desc": "取得捕捞者忆痕",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1030300/b83f3dcf7eac018f3f9a54db1e1b938d28d2f2fc.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "appid": 1903340,
+      "name": "光与影：33号远征队",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/148c1b115a5a7223aa57b1b603ef41462676b7f5/library_600x900_schinese.jpg?t=1797521634",
+      "completedAt": 1761939075,
+      "rarest": {
+        "name": "雅乐鉴赏",
+        "percent": 10.1
+      },
+      "state": "1618953332-55-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 55,
+          "done": 55,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 3167020,
+      "name": "逃离鸭科夫",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3167020/254f05948e38f7a30157d00f38aa97e705577e08/library_600x900_schinese.jpg?t=1788419722",
+      "completedAt": 1760985161,
+      "rarest": {
+        "name": "移动靶",
+        "percent": 7.1
+      },
+      "state": "1096992281-55-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 55,
+          "done": 55,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1172470,
+      "name": "Apex Legends™",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/b727d513ccbd272e35095089837d386176c59a97/library_capsule.jpg?t=1794958367",
+      "completedAt": 1754505733,
+      "rarest": {
+        "name": "Apex 传奇",
+        "percent": 15.1
+      },
+      "state": "358035769-12-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 12,
+          "done": 12,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1144400,
+      "name": "千恋＊万花",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1144400/library_600x900_schinese.jpg?t=1752128014",
+      "completedAt": 1748061819,
+      "rarest": {
+        "name": "穗织小镇",
+        "percent": 12.2
+      },
+      "state": "3457398352-26-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 26,
+          "done": 26,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 447530,
+      "name": "VA-11 Hall-A: Cyberpunk Bartender Action",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/447530/library_600x900.jpg?t=1730740610",
+      "completedAt": 1747997797,
+      "rarest": {
+        "name": "Jill of all trades",
+        "percent": 4
+      },
+      "state": "1987164046-34-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 34,
+          "done": 34,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 367520,
+      "name": "Hollow Knight",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/1eebc7e077ee345f126df35cd99c124273c4e4e3/library_capsule.jpg?t=1776125684",
+      "completedAt": 1747042279,
+      "rarest": {
+        "name": "钢铁之心",
+        "percent": 4
+      },
+      "state": "2434873485-63-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 63,
+          "done": 63,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1376200,
+      "name": "黑暗世界：因与果",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1376200/2c187189fe9442a850b57dc7496dbeae9d46212d/library_600x900_schinese.jpg?t=1797508410",
+      "completedAt": 1743788921,
+      "rarest": {
+        "name": "利维坦收藏者",
+        "percent": 6.6
+      },
+      "state": "2104938099-24-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 24,
+          "done": 24,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2696050,
+      "name": "YARISUTEMESUBUTA ~ 一次性交易大师 ~",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2696050/library_600x900_schinese.jpg?t=1796277619",
+      "completedAt": 1743396690,
+      "rarest": {
+        "name": "伙伴三连战",
+        "percent": 4
+      },
+      "state": "1987164046-15-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 15,
+          "done": 15,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1245620,
+      "name": "艾尔登法环",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg?t=1790290043",
+      "completedAt": 1743318219,
+      "rarest": {
+        "name": "艾尔登法环",
+        "percent": 10.5
+      },
+      "state": "961205965-42-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 42,
+          "done": 42,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1850570,
+      "name": "DEATH STRANDING DIRECTOR'S CUT",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/library_600x900.jpg?t=1793287496",
+      "completedAt": 1742641417,
+      "rarest": {
+        "name": "最伟大的派送员",
+        "percent": 2.5
+      },
+      "state": "358035769-63-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 63,
+          "done": 63,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2001120,
+      "name": "双影奇境",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/f9b802097eff97ac7edcc92f864d4b9a91516b67/library_600x900.jpg?t=1763484567",
+      "completedAt": 1742122126,
+      "rarest": {
+        "name": "冷手山芋",
+        "percent": 1.8
+      },
+      "state": "1550535710-20-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 20,
+          "done": 20,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1794680,
+      "name": "Vampire Survivors - 吸血鬼幸存者",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1794680/library_600x900_schinese.jpg?t=1797451797",
+      "completedAt": 1741083293,
+      "rarest": {
+        "name": "西格玛女王",
+        "percent": 12.2
+      },
+      "state": "1876590644-247-0-1-2-3-4-5-6-7-8-9",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 140,
+          "done": 140,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "Legacy of the Moonspell",
+          "dlc": 2230760,
+          "total": 25,
+          "done": 18,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": [
+            {
+              "name": "月威",
+              "desc": "將月威升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/6d6bf965f9201eda658ae38d35e216f79e5cc7b8.jpg"
+            },
+            {
+              "name": "月弧",
+              "desc": "將月弧升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/3f08b5fe395819221aa12d6c77681c9a1dede4b5.jpg"
+            },
+            {
+              "name": "月視",
+              "desc": "將月視升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/1a2a18422664cb83c0b77b316e96d46b8df91680.jpg"
+            },
+            {
+              "name": "月光神",
+              "desc": "組合月威、月弧和月視。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/1d2e2fc86f8d269a0d9e527405128dd1a2602f44.jpg"
+            },
+            {
+              "name": "斯皮里托莎",
+              "desc": "將月光神升到 80 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/49796faeaa6096c0e1421b4522dd5451a362cc65.jpg"
+            },
+            {
+              "name": "珍珠勾玉",
+              "desc": "找到 1 個珍珠勾玉。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/8a02b498cdcadf2f0c868cd46b98bf379d2dd4c0.jpg"
+            },
+            {
+              "name": "月咒·極惡·米昂",
+              "desc": "持有珍珠勾玉，並使用月咒米昂來解放銀流。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/07f99009ba2cfa8e3314994668a5ec4de77baac9.jpg"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Tides of the Foscari",
+          "dlc": 2313550,
+          "total": 22,
+          "done": 22,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 3,
+          "name": "Extra Content",
+          "dlc": null,
+          "total": 85,
+          "done": 66,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 4,
+          "name": "Emergency Meeting",
+          "dlc": 2690330,
+          "total": 20,
+          "done": 0,
+          "completed": false,
+          "owned": true,
+          "since": "2023-12-18",
+          "missing": []
+        },
+        {
+          "id": 5,
+          "name": "Operation Guns",
+          "dlc": 2887680,
+          "total": 30,
+          "done": 0,
+          "completed": false,
+          "owned": true,
+          "since": "2024-05-09",
+          "missing": []
+        },
+        {
+          "id": 6,
+          "name": "Ode to Castlevania",
+          "dlc": 3210350,
+          "total": 104,
+          "done": 0,
+          "completed": false,
+          "owned": true,
+          "since": "2024-10-31",
+          "missing": []
+        },
+        {
+          "id": 7,
+          "name": "Emerald Diorama",
+          "dlc": 3451100,
+          "total": 41,
+          "done": 1,
+          "completed": false,
+          "owned": true,
+          "since": "2025-04-10",
+          "missing": []
+        },
+        {
+          "id": 8,
+          "name": "Ante Chamber",
+          "dlc": 3929770,
+          "total": 11,
+          "done": 0,
+          "completed": false,
+          "owned": true,
+          "since": "2025-10-28",
+          "missing": [
+            {
+              "name": "小丑圓盤",
+              "desc": "找到並購買小丑圓盤。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/ceb4dbefb6466252a6c189e2f94e8c2d38e46794.jpg"
+            },
+            {
+              "name": "小吉寶",
+              "desc": "在底注學廳中，找到並打開棺材。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/36019ea1fb631f926e7c37cf21e67b43d652a16d.jpg"
+            },
+            {
+              "name": "煉獄使者",
+              "desc": "將煉獄使者升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/7122c38f9a8c82239d0ad3a1136067efa73253ff.jpg"
+            },
+            {
+              "name": "卡尼歐",
+              "desc": "解放煉獄使者。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/37c4e931f7ba41f48217459926f11622538332fa.jpg"
+            },
+            {
+              "name": "斐波那契氣泡酒",
+              "desc": "將斐波那契氣泡酒升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/2e91c3220100aa42b3677e62377c4b2db130a46d.jpg"
+            },
+            {
+              "name": "奇科特",
+              "desc": "解放斐波那契氣泡酒。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/6ece26d3b9411f9007ae082a464cae75728b860a.jpg"
+            },
+            {
+              "name": "大麥克",
+              "desc": "將大麥克升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/c8f0643d4f70a2b41807cee014e09b56c9414134.jpg"
+            },
+            {
+              "name": "佩爾克歐",
+              "desc": "解放大麥克。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/0d0219e494be030f11719049804ea666e93a27b1.jpg"
+            },
+            {
+              "name": "天體推進器",
+              "desc": "將致富火箭升到 6 級。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/3473beb5184f63a6dd5e7a1d0529c89146ae67b5.jpg"
+            },
+            {
+              "name": "負空間",
+              "desc": "解放致富火箭。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/b0f0775682780dea46875cfd3fa83cde89cf26a5.jpg"
+            },
+            {
+              "name": "底注學廳",
+              "desc": "在「底注學廳」中，擊敗緋紅之心。",
+              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/b1059de73fda1678d8d168ad2dce951a303ed9ab.jpg"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Legacy of the Bloodmoon",
+          "dlc": 4781330,
+          "total": 23,
+          "done": 0,
+          "completed": false,
+          "owned": true,
+          "since": "2026-08-28",
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2527500,
+      "name": "米塔 MiSide",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2527500/library_600x900_schinese.jpg?t=1796701425",
+      "completedAt": 1740912813,
+      "rarest": {
+        "name": "资深玩家。",
+        "percent": 10.4
+      },
+      "state": "2268056439-26-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 26,
+          "done": 26,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2379780,
+      "name": "Balatro",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/library_600x900.jpg?t=1790693638",
+      "completedAt": 1740720939,
+      "rarest": {
+        "name": "完美主义者++",
+        "percent": 0.9
+      },
+      "state": "877310804-31-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 31,
+          "done": 31,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2835570,
+      "name": "恶魔轮盘",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2835570/library_600x900_schinese.jpg?t=1797423320",
+      "completedAt": 1739760252,
+      "rarest": {
+        "name": "见好就收",
+        "percent": 1.1
+      },
+      "state": "3457398352-16-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 16,
+          "done": 16,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2951770,
+      "name": "闰跃之年 Leap Year",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2951770/library_600x900.jpg?t=1740754366",
+      "completedAt": 1739199212,
+      "rarest": {
+        "name": "更快",
+        "percent": 11.5
+      },
+      "state": "2364623972-19-0-1",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 12,
+          "done": 12,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "三月",
+          "dlc": 3458170,
+          "total": 7,
+          "done": 7,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1426210,
+      "name": "双人成行",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg?t=1796999535",
+      "completedAt": 1739138298,
+      "rarest": {
+        "name": "小游戏大亨",
+        "percent": 3.1
+      },
+      "state": "1466709475-20-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 20,
+          "done": 20,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1451940,
+      "name": "主播女孩重度依赖",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1451940/library_600x900_schinese.jpg?t=1762834234",
+      "completedAt": 1738947218,
+      "rarest": {
+        "name": "Comment te dire adieu",
+        "percent": 5.2
+      },
+      "state": "1062062761-33-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 33,
+          "done": 33,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2612700,
+      "name": "S4U: 都市朋克2011与爱的重拳",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2612700/4b821e6b12b1eab9f430f9705efe223fa5dd2a4e/library_600x900_schinese.jpg?t=1793615022",
+      "completedAt": 1738776793,
+      "rarest": {
+        "name": "思念与回忆之城",
+        "percent": 3.1
+      },
+      "state": "2104938099-26-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 26,
+          "done": 26,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 813230,
+      "name": "ANIMAL WELL",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/813230/library_600x900.jpg?t=1788379439",
+      "completedAt": 1738403684,
+      "rarest": {
+        "name": "悄悄地",
+        "percent": 8.8
+      },
+      "state": "574898350-20-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 20,
+          "done": 20,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 753640,
+      "name": "Outer Wilds",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/753640/library_600x900.jpg?t=1785424341",
+      "completedAt": 1738140212,
+      "rarest": {
+        "name": "新手运气",
+        "percent": 2.8
+      },
+      "state": "59619559-31-0-1",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 17,
+          "done": 17,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 1,
+          "name": "Outer Wilds: Echoes of the Eye",
+          "dlc": 1622100,
+          "total": 14,
+          "done": 14,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 589780,
+      "name": "红弦俱乐部",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/589780/library_600x900.jpg?t=1728690203",
+      "completedAt": 1737656318,
+      "rarest": {
+        "name": "Player Ex Machina",
+        "percent": 5.9
+      },
+      "state": "2905944295-19-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 19,
+          "done": 19,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1086940,
+      "name": "博德之门3",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/library_600x900.jpg?t=1797422384",
+      "completedAt": 1737528679,
+      "rarest": {
+        "name": "欢乐卖艺人",
+        "percent": 2.7
+      },
+      "state": "2788313370-54-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 54,
+          "done": 54,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 632470,
+      "name": "Disco Elysium - The Final Cut",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/library_600x900.jpg?t=1780913406",
+      "completedAt": 1737451996,
+      "rarest": {
+        "name": "大陆荣誉警察",
+        "percent": 0.6
+      },
+      "state": "3909691481-45-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 45,
+          "done": 45,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1091500,
+      "name": "赛博朋克 2077",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/e8cc297849d8671372bc0e82bdd43f209d853cb8/library_capsule_schinese.jpg?t=1794474878",
+      "completedAt": 1734535302,
+      "rarest": {
+        "name": "圣杯国王",
+        "percent": 5
+      },
+      "state": "877310804-57-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 57,
+          "done": 57,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2501600,
+      "name": "骰子浪游者",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2501600/library_600x900_schinese.jpg?t=1789356561",
+      "completedAt": 1730819929,
+      "rarest": {
+        "name": "全制霸",
+        "percent": 0.6
+      },
+      "state": "140426046-34-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 34,
+          "done": 34,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2458860,
+      "name": "夏色四叶草",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2458860/library_600x900.jpg",
+      "completedAt": 1727803627,
+      "rarest": {
+        "name": "猫？",
+        "percent": 18.1
+      },
+      "state": "1987164046-32-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 32,
+          "done": 32,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2358720,
+      "name": "黑神话：悟空",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900_schinese.jpg?t=1760601605",
+      "completedAt": 1724590897,
+      "rarest": {
+        "name": "全始全终八十一难",
+        "percent": 12.6
+      },
+      "state": "1618953332-81-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 81,
+          "done": 81,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2273420,
+      "name": "管理员的窥视",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2273420/library_600x900.jpg",
+      "completedAt": 1719573353,
+      "rarest": {
+        "name": "内裤收藏家！美咲",
+        "percent": 38.8
+      },
+      "state": "3825814976-20-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 20,
+          "done": 20,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 644560,
+      "name": "Mirror",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/644560/library_600x900.jpg",
+      "completedAt": 1713359389,
+      "rarest": {
+        "name": "暴走",
+        "percent": 7.2
+      },
+      "state": "3625797034-114-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 114,
+          "done": 114,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2695270,
+      "name": "Miss Neko: Pirates",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2695270/library_600x900.jpg?t=1713243191",
+      "completedAt": 1713092716,
+      "rarest": {
+        "name": "Astaria",
+        "percent": 26.1
+      },
+      "state": "3825814976-14-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 14,
+          "done": 14,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1147560,
+      "name": "小骨：英雄杀手(Skul: The Hero Slayer)",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1147560/library_600x900.jpg?t=1774420210",
+      "completedAt": 1712634934,
+      "rarest": {
+        "name": "骨头专家",
+        "percent": 2.9
+      },
+      "state": "877310804-101-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 101,
+          "done": 101,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2273430,
+      "name": "苍翼：混沌效应",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2273430/1b255fe70f3bfefcb65e66d1a5e286ed28672b1a/library_capsule_schinese.jpg?t=1793089517",
+      "completedAt": 1711360492,
+      "rarest": {
+        "name": "策略收藏家·毒",
+        "percent": 1.5
+      },
+      "state": "1618953332-43-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 43,
+          "done": 43,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 972660,
+      "name": "《Spiritfarer®》Farewell版",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/972660/library_600x900_schinese.jpg?t=1796057778",
+      "completedAt": 1705469970,
+      "rarest": {
+        "name": "精神振奋",
+        "percent": 4.8
+      },
+      "state": "877310804-39-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 39,
+          "done": 39,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/library_600x900_schinese.jpg?t=1793054556",
+      "completedAt": 1704568877,
+      "rarest": {
+        "name": "全新的开始",
+        "percent": 41.6
+      },
+      "state": "3506865909-1-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 1,
+          "done": 1,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 1372810,
+      "name": "Teamfight Manager",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1372810/9b17526ef49bc730adb3f1195bb160a26d6914ae/library_600x900.jpg?t=1742638991",
+      "completedAt": 1695517798,
+      "rarest": {
+        "name": "选择困难症",
+        "percent": 1.6
+      },
+      "state": "3272856521-30-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 30,
+          "done": 30,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 602520,
+      "name": "NEKOPARA Vol. 3",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/602520/5e365cfaf5119aa00347fbc008e1148958df88a2/library_capsule.jpg?t=1797499435",
+      "completedAt": 1695400496,
+      "rarest": {
+        "name": "That something that shakes...",
+        "percent": 23.4
+      },
+      "state": "1466709475-27-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 27,
+          "done": 27,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 736190,
+      "name": "中国式家长",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/736190/library_600x900_schinese.jpg?t=1786684693",
+      "completedAt": 1695354528,
+      "rarest": {
+        "name": "收集狂人",
+        "percent": 2
+      },
+      "state": "4010685501-23-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 23,
+          "done": 23,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 460950,
+      "name": "武士 零",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460950/library_600x900.jpg?t=1761066027",
+      "completedAt": 1695292292,
+      "rarest": {
+        "name": "Gold Medal",
+        "percent": 2.9
+      },
+      "state": "2268056439-22-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 22,
+          "done": 22,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 420110,
+      "name": "NEKOPARA Vol. 2",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/420110/3ce9576de1af17a8521b496f81f8a490ffd68b2b/library_capsule.jpg?t=1797499001",
+      "completedAt": 1695167906,
+      "rarest": {
+        "name": "Play it in Japanese!",
+        "percent": 30.7
+      },
+      "state": "3825814976-20-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 20,
+          "done": 20,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 445980,
+      "name": "Wizard of Legend",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/445980/library_600x900.jpg?t=1788993018",
+      "completedAt": 1695167717,
+      "rarest": {
+        "name": "Gotta Go Fast",
+        "percent": 6.4
+      },
+      "state": "3306475437-19-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 19,
+          "done": 19,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 385800,
+      "name": "NEKOPARA Vol. 0",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/385800/958d631169f71665a80a6c01f8249a2893538ef8/library_capsule.jpg?t=1797500851",
+      "completedAt": 1695050263,
+      "rarest": {
+        "name": "Play in Japanese!",
+        "percent": 34.5
+      },
+      "state": "3457398352-13-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 13,
+          "done": 13,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 333600,
+      "name": "NEKOPARA Vol. 1",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/333600/13de5bbf5e2e1e2140e9e4b78067fe719320be56/library_capsule.jpg?t=1797498218",
+      "completedAt": 1694921055,
+      "rarest": {
+        "name": "Play it in Chinese!",
+        "percent": 32.9
+      },
+      "state": "1062062761-14-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 14,
+          "done": 14,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    }
+  ],
+  "watching": [
+    550,
+    620,
+    35140,
+    40800,
+    95400,
+    200260,
+    203160,
+    208650,
+    219150,
+    237990,
+    240720,
+    262060,
+    270150,
+    271590,
+    281640,
+    281990,
+    292030,
+    311690,
+    312520,
+    323580,
+    359550,
+    391220,
+    391540,
+    413150,
+    414700,
+    431960,
+    477160,
+    485460,
+    504230,
+    539470,
+    627270,
+    632360,
+    633460,
+    641990,
+    646570,
+    648800,
+    701160,
+    714010,
+    739630,
+    757240,
+    774181,
+    812140,
+    838350,
+    850320,
+    863550,
+    870780,
+    897820,
+    911400,
+    977950,
+    990080,
+    994280,
+    1115690,
+    1122720,
+    1145360,
+    1158310,
+    1172380,
+    1209410,
+    1222680,
+    1237950,
+    1326470,
+    1335790,
+    1468810,
+    1477070,
+    1488490,
+    1517290,
+    1574580,
+    1623730,
+    1811260,
+    1943950,
+    2057760,
+    2427700,
+    2483190,
+    2507950,
+    2567870,
+    2622380,
+    2669320,
+    3009300,
+    3059520,
+    3751950,
+    4150720,
+    4348910,
+    4656000,
+    5589670,
+    5596180
+  ]
+}
