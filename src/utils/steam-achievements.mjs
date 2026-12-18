@@ -51,8 +51,16 @@ async function storeItems(appids) {
   return new Map((data.response?.store_items ?? []).map(item => [item.appid, item]))
 }
 
-// Finishing a game means having played it recently, so the profile's recent games are enough to find new ones.
-async function recentlyPlayed(steamid) {
+// Finishing a game means having played it recently, so the profile's recent games find new ones.
+// steamcommunity.com turns away most servers (HTTP 429), so a Web API key, when set, is used instead
+// to list the whole library.
+async function discover(steamid) {
+  const key = process.env.STEAM_API_KEY
+  if (key) {
+    const params = new URLSearchParams({ key, steamid, include_played_free_games: 'true' })
+    const owned = await get(`${API}/IPlayerService/GetOwnedGames/v1/?${params}`)
+    return (owned.response?.games ?? []).filter(g => g.playtime_forever > 0).map(g => g.appid)
+  }
   const xml = await get(`https://steamcommunity.com/profiles/${steamid}/?xml=1`, 'text')
   return [...xml.matchAll(/<gameLink><!\[CDATA\[[^\]]*\/app\/(\d+)/g)].map(m => Number(m[1]))
 }
@@ -150,9 +158,9 @@ export async function checkSteam(snapshot, extra = []) {
   const today = now.toISOString().slice(0, 10)
   let failed = 0
 
-  const recent = await recentlyPlayed(steamid).catch(error => {
-    console.error('[steam] recently played', error.message)
-    failed++
+  // Not finding new games is no reason to doubt the ones checked, so it does not count as failed.
+  const recent = await discover(steamid).catch(error => {
+    console.error('[steam] finding games', error.message)
     return []
   })
   const appids = [...new Set([...known.keys(), ...(snapshot.watching ?? []), ...recent, ...extra])]

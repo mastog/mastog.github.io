@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/sync-steam.mjs
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
       - name: Commit changes
         run: |
           git diff --quiet && exit 0
