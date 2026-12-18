@@ -150,7 +150,8 @@ export async function checkSteam(snapshot, extra = []) {
   const today = now.toISOString().slice(0, 10)
   let failed = 0
 
-  const recent = await recentlyPlayed(steamid).catch(() => {
+  const recent = await recentlyPlayed(steamid).catch(error => {
+    console.error('[steam] recently played', error.message)
     failed++
     return []
   })
