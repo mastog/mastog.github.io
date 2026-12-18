@@ -283,8 +283,20 @@ onMount(() => {
     --dlc: oklch(0.68 0.14 calc(var(--hue) + 55));
     --ink: oklch(0.28 0.02 var(--hue));
     --ink-soft: oklch(0.5 0.02 var(--hue));
+    /* Set in from the page like the credits quote below it: the same rule, the same indent. */
+    position: relative;
     margin: 2.25rem 0 2.5rem;
+    padding-left: 1.25rem;
     color: var(--ink);
+  }
+  .steam::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.25rem;
+    border-radius: 9999px;
+    background: var(--btn-regular-bg);
+    transition: background-color 0.15s;
   }
   :global(:root.dark) .steam {
     --dlc: oklch(0.75 0.12 calc(var(--hue) + 55));
@@ -301,7 +313,6 @@ onMount(() => {
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
   }
-  /* Same left edge as the page's own headings, like "About" above it. */
   h2 {
     font-size: 1.5rem;
     line-height: 2rem;
