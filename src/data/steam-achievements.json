@@ -1,6 +1,6 @@
 {
   "steamid": "76561198351380834",
-  "checkedAt": "2026-12-18T11:14:58.642Z",
+  "checkedAt": "2026-12-19T10:44:10.175Z",
   "games": [
     {
       "appid": 2753900,
@@ -11,7 +11,7 @@
         "name": "听从顾问之言",
         "percent": 0.1
       },
-      "state": "2718821619-55-0-1-2",
+      "state": "2718821619-56-0-1-2",
       "sets": [
         {
           "id": 0,
@@ -40,17 +40,11 @@
           "name": "《传说之冠》成就",
           "dlc": 5603320,
           "total": 3,
-          "done": 2,
-          "completed": false,
+          "done": 3,
+          "completed": true,
           "owned": true,
-          "since": "2026-12-09",
-          "missing": [
-            {
-              "name": "一统之冠",
-              "desc": "使用秦始皇在威胁等级10的游戏中获得胜利",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2753900/37ceda01b970420320fede7a2f72aa664baea979.jpg"
-            }
-          ]
+          "since": null,
+          "missing": []
         }
       ]
     },
@@ -380,20 +374,20 @@
     {
       "appid": 3180070,
       "name": "寻找伪人",
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3180070/64065cd54b8a86926f723578d6b3db40813070ce/library_600x900_schinese.jpg?t=1797526978",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3180070/64065cd54b8a86926f723578d6b3db40813070ce/library_capsule_schinese.jpg?t=1797610692",
       "completedAt": 1782722359,
       "rarest": {
-        "name": "站起来走一走",
-        "percent": 1.2
+        "name": "获胜者是……",
+        "percent": 0.1
       },
-      "state": "3541711959-60-0",
+      "state": "3541711959-62-0",
       "sets": [
         {
           "id": 0,
           "name": "",
           "dlc": null,
           "total": 65,
-          "done": 60,
+          "done": 62,
           "completed": true,
           "owned": true,
           "since": null,
@@ -412,16 +406,6 @@
               "name": "虚无",
               "desc": "",
               "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/08bf14c30247036a4f06525973960dfc510a1073.jpg"
-            },
-            {
-              "name": "获胜者是……",
-              "desc": "获得电视问答节目的冠军",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/2cc1bf52de0746ba0cb2cc62a417ed360f2eaf0f.jpg"
-            },
-            {
-              "name": "私酿酒",
-              "desc": "酿造一批巧夺天工的私酒",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/90d88bd1234c5d8b180361b0277a56167c69fa98.jpg"
             }
           ]
         }
@@ -720,7 +704,7 @@
         "name": "钢铁之心",
         "percent": 3.2
       },
-      "state": "3179321428-53-0-1",
+      "state": "3179321428-54-0-1",
       "sets": [
         {
           "id": 0,
@@ -738,16 +722,11 @@
           "name": "悲恸之海",
           "dlc": null,
           "total": 4,
-          "done": 1,
+          "done": 2,
           "completed": false,
           "owned": true,
           "since": null,
           "missing": [
-            {
-              "name": "掠夺者",
-              "desc": "击败蓝血船长",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1030300/875e5dacb9602541bc09f8e812745addf3ccde8e.jpg"
-            },
             {
               "name": "海渊的女儿",
               "desc": "",
@@ -1035,7 +1014,7 @@
         "name": "西格玛女王",
         "percent": 12.2
       },
-      "state": "1876590644-271-0-1-2-3-4-5-6-7-8-9",
+      "state": "1876590644-296-0-1-2-3-4-5-6-7-8-9",
       "sets": [
         {
           "id": 0,
@@ -1053,22 +1032,11 @@
           "name": "Legacy of the Moonspell",
           "dlc": 2230760,
           "total": 25,
-          "done": 23,
+          "done": 25,
           "completed": true,
           "owned": true,
           "since": null,
-          "missing": [
-            {
-              "name": "月光神",
-              "desc": "組合月威、月弧和月視。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/1d2e2fc86f8d269a0d9e527405128dd1a2602f44.jpg"
-            },
-            {
-              "name": "斯皮里托莎",
-              "desc": "將月光神升到 80 級。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/49796faeaa6096c0e1421b4522dd5451a362cc65.jpg"
-            }
-          ]
+          "missing": []
         },
         {
           "id": 2,
@@ -1097,10 +1065,10 @@
           "name": "Emergency Meeting",
           "dlc": 2690330,
           "total": 20,
-          "done": 0,
-          "completed": false,
+          "done": 20,
+          "completed": true,
           "owned": true,
-          "since": "2023-12-18",
+          "since": null,
           "missing": []
         },
         {
@@ -1108,7 +1076,7 @@
           "name": "Operation Guns",
           "dlc": 2887680,
           "total": 30,
-          "done": 0,
+          "done": 3,
           "completed": false,
           "owned": true,
           "since": "2024-05-09",
