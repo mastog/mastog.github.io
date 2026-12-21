@@ -1,6 +1,6 @@
 {
   "steamid": "76561198351380834",
-  "checkedAt": "2026-12-20T10:46:22.423Z",
+  "checkedAt": "2026-12-21T12:54:51.933Z",
   "games": [
     {
       "appid": 2753900,
@@ -377,17 +377,17 @@
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3180070/64065cd54b8a86926f723578d6b3db40813070ce/library_capsule_schinese.jpg?t=1797610692",
       "completedAt": 1782722359,
       "rarest": {
-        "name": "获胜者是……",
-        "percent": 0.2
+        "name": "虚无",
+        "percent": 0.1
       },
-      "state": "3541711959-63-0",
+      "state": "3541711959-64-0",
       "sets": [
         {
           "id": 0,
           "name": "",
           "dlc": null,
           "total": 65,
-          "done": 63,
+          "done": 64,
           "completed": true,
           "owned": true,
           "since": null,
@@ -396,11 +396,6 @@
               "name": "永远别离开你爱的人",
               "desc": "",
               "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/0f72921c528d84f70c0feb0a9c65a614a99cb17c.jpg"
-            },
-            {
-              "name": "虚无",
-              "desc": "",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/08bf14c30247036a4f06525973960dfc510a1073.jpg"
             }
           ]
         }
@@ -1009,7 +1004,7 @@
         "name": "西格玛女王",
         "percent": 12.2
       },
-      "state": "1876590644-321-0-1-2-3-4-5-6-7-8-9",
+      "state": "1876590644-386-0-1-2-3-4-5-6-7-8-9",
       "sets": [
         {
           "id": 0,
@@ -1071,29 +1066,18 @@
           "name": "Operation Guns",
           "dlc": 2887680,
           "total": 30,
-          "done": 28,
-          "completed": false,
+          "done": 30,
+          "completed": true,
           "owned": true,
-          "since": "2024-05-09",
-          "missing": [
-            {
-              "name": "刀刃十字弩",
-              "desc": "使用希娜・埃特蘭茲存活 15 分鐘。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/550b7554a589b850bfbc1907c3dae1e9bde1b21f.jpg"
-            },
-            {
-              "name": "BFC2000-AD",
-              "desc": "解放刀刃十字弩。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/2438fa3970b05a42445773ea6ee2a64152020071.jpg"
-            }
-          ]
+          "since": null,
+          "missing": []
         },
         {
           "id": 6,
           "name": "Ode to Castlevania",
           "dlc": 3210350,
           "total": 104,
-          "done": 0,
+          "done": 63,
           "completed": false,
           "owned": true,
           "since": "2024-10-31",
