@@ -1,7 +1,31 @@
 {
   "steamid": "76561198351380834",
-  "checkedAt": "2026-12-21T12:54:51.933Z",
+  "checkedAt": "2026-12-22T12:38:43.339Z",
   "games": [
+    {
+      "appid": 3180070,
+      "name": "寻找伪人",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3180070/64065cd54b8a86926f723578d6b3db40813070ce/library_capsule_schinese.jpg?t=1797610692",
+      "completedAt": 1797924986,
+      "rarest": {
+        "name": "永远别离开你爱的人",
+        "percent": 0.1
+      },
+      "state": "3541711959-65-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 65,
+          "done": 65,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
     {
       "appid": 2753900,
       "name": "王之凝视 (The King is Watching)",
@@ -372,36 +396,6 @@
       ]
     },
     {
-      "appid": 3180070,
-      "name": "寻找伪人",
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3180070/64065cd54b8a86926f723578d6b3db40813070ce/library_capsule_schinese.jpg?t=1797610692",
-      "completedAt": 1782722359,
-      "rarest": {
-        "name": "虚无",
-        "percent": 0.1
-      },
-      "state": "3541711959-64-0",
-      "sets": [
-        {
-          "id": 0,
-          "name": "",
-          "dlc": null,
-          "total": 65,
-          "done": 64,
-          "completed": true,
-          "owned": true,
-          "since": null,
-          "missing": [
-            {
-              "name": "永远别离开你爱的人",
-              "desc": "",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/3180070/0f72921c528d84f70c0feb0a9c65a614a99cb17c.jpg"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "appid": 3280350,
       "name": "死亡搁浅2",
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3280350/9b523fd411eeaefe80f238489745325a1cd2317f/library_capsule.jpg?t=1774022345",
@@ -694,7 +688,7 @@
         "name": "钢铁之心",
         "percent": 3.2
       },
-      "state": "3179321428-54-0-1",
+      "state": "3179321428-55-0-1",
       "sets": [
         {
           "id": 0,
@@ -712,16 +706,11 @@
           "name": "悲恸之海",
           "dlc": null,
           "total": 4,
-          "done": 2,
+          "done": 3,
           "completed": false,
           "owned": true,
           "since": null,
           "missing": [
-            {
-              "name": "海渊的女儿",
-              "desc": "",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1030300/bf761d2d8c6e9a010ff304c5aba16d34e3243a81.jpg"
-            },
             {
               "name": "捕捞者",
               "desc": "取得捕捞者忆痕",
@@ -1004,7 +993,7 @@
         "name": "西格玛女王",
         "percent": 12.2
       },
-      "state": "1876590644-386-0-1-2-3-4-5-6-7-8-9",
+      "state": "1876590644-445-0-1-2-3-4-5-6-7-8-9",
       "sets": [
         {
           "id": 0,
@@ -1077,10 +1066,10 @@
           "name": "Ode to Castlevania",
           "dlc": 3210350,
           "total": 104,
-          "done": 63,
-          "completed": false,
+          "done": 104,
+          "completed": true,
           "owned": true,
-          "since": "2024-10-31",
+          "since": null,
           "missing": []
         },
         {
@@ -1088,7 +1077,7 @@
           "name": "Emerald Diorama",
           "dlc": 3451100,
           "total": 41,
-          "done": 1,
+          "done": 19,
           "completed": false,
           "owned": true,
           "since": "2025-04-10",
