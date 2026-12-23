@@ -1,6 +1,6 @@
 {
   "steamid": "76561198351380834",
-  "checkedAt": "2026-12-23T12:15:06.773Z",
+  "checkedAt": "2026-12-23T16:30:59.679Z",
   "games": [
     {
       "appid": 5589670,
@@ -1011,7 +1011,7 @@
         "name": "西格玛女王",
         "percent": 12.2
       },
-      "state": "1876590644-496-0-1-2-3-4-5-6-7-8-9",
+      "state": "1876590644-501-0-1-2-3-4-5-6-7-8-9",
       "sets": [
         {
           "id": 0,
@@ -1117,37 +1117,11 @@
           "name": "Legacy of the Bloodmoon",
           "dlc": 4781330,
           "total": 23,
-          "done": 18,
-          "completed": false,
+          "done": 23,
+          "completed": true,
           "owned": true,
-          "since": "2026-08-28",
-          "missing": [
-            {
-              "name": "薩爾貢",
-              "desc": "解放焚滅。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/2b2038675c58c5635514e80bbcb75a3242ec2c80.jpg"
-            },
-            {
-              "name": "火殞",
-              "desc": "使用薩爾貢存活 15 分鐘。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/01dfcb345db199c8eec91c16c6731d293b1d1bcb.jpg"
-            },
-            {
-              "name": "極惡·薩爾貢",
-              "desc": "持有絲絨十二面體，並使用薩爾貢解放火障。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/3a9932c350b4b6ffcfb516e43dee16308a217104.jpg"
-            },
-            {
-              "name": "賈曼加托",
-              "desc": "擊敗 6,000 個賈曼加托。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/4ae1aed261f32bab67a91a540407529e3c66d52a.jpg"
-            },
-            {
-              "name": "無名·聖者",
-              "desc": "在單次闖關中，擊敗阿絲塔特、薩爾貢、狂熱教眾與巴爾。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/534d0537be45c183d38a68aa7a0480f484c90dad.jpg"
-            }
-          ]
+          "since": null,
+          "missing": []
         }
       ]
     },
