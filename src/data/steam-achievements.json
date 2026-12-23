@@ -1,7 +1,31 @@
 {
   "steamid": "76561198351380834",
-  "checkedAt": "2026-12-22T12:38:43.339Z",
+  "checkedAt": "2026-12-23T02:24:25.955Z",
   "games": [
+    {
+      "appid": 5589670,
+      "name": "Stuck On Me",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5589670/673d0f7b2a4bc4cbc2b699275333e1d351b91e4b/library_capsule.jpg?t=1797528386",
+      "completedAt": 1797987134,
+      "rarest": {
+        "name": "制牌专家",
+        "percent": 0.9
+      },
+      "state": "2905944295-8-0",
+      "sets": [
+        {
+          "id": 0,
+          "name": "",
+          "dlc": null,
+          "total": 8,
+          "done": 8,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
     {
       "appid": 3180070,
       "name": "寻找伪人",
@@ -688,7 +712,7 @@
         "name": "钢铁之心",
         "percent": 3.2
       },
-      "state": "3179321428-55-0-1",
+      "state": "3179321428-56-0-1",
       "sets": [
         {
           "id": 0,
@@ -706,17 +730,11 @@
           "name": "悲恸之海",
           "dlc": null,
           "total": 4,
-          "done": 3,
-          "completed": false,
+          "done": 4,
+          "completed": true,
           "owned": true,
           "since": null,
-          "missing": [
-            {
-              "name": "捕捞者",
-              "desc": "取得捕捞者忆痕",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1030300/b83f3dcf7eac018f3f9a54db1e1b938d28d2f2fc.jpg"
-            }
-          ]
+          "missing": []
         }
       ]
     },
@@ -993,7 +1011,7 @@
         "name": "西格玛女王",
         "percent": 12.2
       },
-      "state": "1876590644-445-0-1-2-3-4-5-6-7-8-9",
+      "state": "1876590644-473-0-1-2-3-4-5-6-7-8-9",
       "sets": [
         {
           "id": 0,
@@ -1077,10 +1095,10 @@
           "name": "Emerald Diorama",
           "dlc": 3451100,
           "total": 41,
-          "done": 19,
-          "completed": false,
+          "done": 41,
+          "completed": true,
           "owned": true,
-          "since": "2025-04-10",
+          "since": null,
           "missing": []
         },
         {
@@ -1088,36 +1106,11 @@
           "name": "Ante Chamber",
           "dlc": 3929770,
           "total": 11,
-          "done": 0,
+          "done": 6,
           "completed": false,
           "owned": true,
           "since": "2025-10-28",
           "missing": [
-            {
-              "name": "小丑圓盤",
-              "desc": "找到並購買小丑圓盤。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/ceb4dbefb6466252a6c189e2f94e8c2d38e46794.jpg"
-            },
-            {
-              "name": "小吉寶",
-              "desc": "在底注學廳中，找到並打開棺材。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/36019ea1fb631f926e7c37cf21e67b43d652a16d.jpg"
-            },
-            {
-              "name": "煉獄使者",
-              "desc": "將煉獄使者升到 6 級。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/7122c38f9a8c82239d0ad3a1136067efa73253ff.jpg"
-            },
-            {
-              "name": "卡尼歐",
-              "desc": "解放煉獄使者。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/37c4e931f7ba41f48217459926f11622538332fa.jpg"
-            },
-            {
-              "name": "斐波那契氣泡酒",
-              "desc": "將斐波那契氣泡酒升到 6 級。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/2e91c3220100aa42b3677e62377c4b2db130a46d.jpg"
-            },
             {
               "name": "奇科特",
               "desc": "解放斐波那契氣泡酒。",
@@ -1142,11 +1135,6 @@
               "name": "負空間",
               "desc": "解放致富火箭。",
               "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/b0f0775682780dea46875cfd3fa83cde89cf26a5.jpg"
-            },
-            {
-              "name": "底注學廳",
-              "desc": "在「底注學廳」中，擊敗緋紅之心。",
-              "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1794680/b1059de73fda1678d8d168ad2dce951a303ed9ab.jpg"
             }
           ]
         },
@@ -2013,7 +2001,6 @@
     4150720,
     4348910,
     4656000,
-    5589670,
     5596180
   ]
 }
