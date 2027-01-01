@@ -65,6 +65,28 @@ async function discover(steamid) {
   return [...xml.matchAll(/<gameLink><!\[CDATA\[[^\]]*\/app\/(\d+)/g)].map(m => Number(m[1]))
 }
 
+const inPlay = group =>
+  group.ispublic && !group.developeronly && !group.archived && group.completion_achievements > 0
+
+// Some games leave the base set empty and sort their achievements into sets of their own;
+// together those sets are the base game. DLC sets never are.
+function baseSets(groups) {
+  const all = (groups ?? []).filter(inPlay)
+  const base = all.filter(g => (g.groupid ?? 0) === 0)
+  return new Set((base.length ? base : all.filter(g => !g.dlcappid)).map(g => g.groupid ?? 0))
+}
+
+async function isFinished(appid, user) {
+  const groups = user.groups ?? []
+  const base = groups.find(g => (g.groupid ?? 0) === 0)
+  if (base?.is_completed) return true
+  const completed = new Set(groups.filter(g => g.is_completed).map(g => g.groupid ?? 0))
+  if (base?.completed_achievements || completed.size === 0) return false
+  const schema = await player('GetGameAchievements', { appid, language: LANGUAGE })
+  const needed = [...baseSets(schema.groups)]
+  return needed.length > 0 && needed.every(id => completed.has(id))
+}
+
 const isPending = set => !set.completed || set.done < set.total
 
 // Changes whenever the game's achievements, the player's unlocks or the DLC they own change.
@@ -79,7 +101,7 @@ async function readGame(appid, user, previous, today) {
   const unlocked = new Set((user.achievements ?? []).filter(a => a.unlocked).map(a => a.internal_key))
   const progress = new Map((user.groups ?? []).map(g => [g.groupid ?? 0, g]))
   const groups = (schema.groups ?? [])
-    .filter(g => g.ispublic && !g.developeronly && !g.archived && g.completion_achievements > 0)
+    .filter(inPlay)
     .sort((a, b) => a.groupid - b.groupid)
 
   const items = await storeItems([appid, ...groups.map(g => g.dlcappid).filter(Boolean)])
@@ -124,12 +146,14 @@ async function readGame(appid, user, previous, today) {
   })
 
   // The hardest base achievement says how rare finishing this game is.
+  const base = baseSets(schema.groups)
   const rarest = schema.achievements
-    .filter(a => (a.groupid ?? 0) === 0 && !a.archived && unlocked.has(a.internal_key))
+    .filter(a => base.has(a.groupid ?? 0) && !a.archived && unlocked.has(a.internal_key))
     .map(a => ({ name: a.localized_name, percent: Number(a.player_percent_unlocked) }))
     .sort((a, b) => a.percent - b.percent)[0]
 
-  const completedAt = progress.get(0)?.time_completed || previous?.completedAt
+  const completedAt =
+    Math.max(0, ...[...base].map(id => progress.get(id)?.time_completed ?? 0)) || previous?.completedAt
   return {
     appid,
     name: app?.name ?? previous?.name ?? `App ${appid}`,
@@ -173,7 +197,7 @@ export async function checkSteam(snapshot, extra = []) {
       if (previous?.state === fingerprint(user)) return previous
       // Steam keeps a finished set finished when achievements are added to it; a game we already
       // list stays listed either way, so whatever is missing shows up as something to go back for.
-      const finished = user.groups?.some(g => (g.groupid ?? 0) === 0 && g.is_completed)
+      const finished = await isFinished(appid, user)
       if (!finished && !(previous && user.groups?.length)) {
         if (user.groups?.length) watching.push(appid)
         return previous
