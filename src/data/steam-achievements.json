@@ -1,6 +1,6 @@
 {
   "steamid": "76561198351380834",
-  "checkedAt": "2026-12-23T16:30:59.679Z",
+  "checkedAt": "2027-01-01T02:09:00.637Z",
   "games": [
     {
       "appid": 5589670,
@@ -412,6 +412,63 @@
           "dlc": null,
           "total": 9,
           "done": 9,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        }
+      ]
+    },
+    {
+      "appid": 2057760,
+      "name": "奥秘消退",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2057760/7c54924be14c36c222151de710181cf6cc5e4ce6/library_capsule_schinese.jpg?t=1797418909",
+      "completedAt": 1782185506,
+      "rarest": {
+        "name": "我更喜欢咖啡",
+        "percent": 0.6
+      },
+      "state": "836369297-56-0-1-2-3-4",
+      "sets": [
+        {
+          "id": 1,
+          "name": "Quest Branches",
+          "dlc": null,
+          "total": 12,
+          "done": 12,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 2,
+          "name": "Campaign Stats",
+          "dlc": null,
+          "total": 15,
+          "done": 15,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 3,
+          "name": "Player Challenges",
+          "dlc": null,
+          "total": 14,
+          "done": 14,
+          "completed": true,
+          "owned": true,
+          "since": null,
+          "missing": []
+        },
+        {
+          "id": 4,
+          "name": "DM Secrets",
+          "dlc": null,
+          "total": 15,
+          "done": 15,
           "completed": true,
           "owned": true,
           "since": null,
@@ -1962,7 +2019,6 @@
     1623730,
     1811260,
     1943950,
-    2057760,
     2427700,
     2483190,
     2507950,
